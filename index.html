@@ -1,858 +1,1380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ODY PRO - La solution tout-en-un pour développer votre commerce</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <style>
-        .language-separator {
-            padding: 60px 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            text-align: center;
-            margin: 80px 0;
-        }
-        .language-separator h2 {
-            color: white;
-            font-size: 42px;
-            font-weight: 700;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        .language-selector {
-            margin-left: 20px;
-        }
-        .language-selector select {
-            padding: 8px 12px;
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 8px;
-            background: rgba(139, 92, 246, 0.1);
-            color: inherit;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .language-selector select:hover {
-            border-color: rgba(139, 92, 246, 0.6);
-            background: rgba(139, 92, 246, 0.2);
-        }
-        .language-selector select:focus {
-            outline: none;
-            border-color: #8B5CF6;
-        }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>ODY — Revolutionizing Lifestyle</title>
+<meta name="description" content="ODY unifies commerce tools and consumer experience into a single platform. Join the future of local lifestyle." />
+<meta name="theme-color" content="#000000" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+        },
+        borderRadius: { '4xl': '2rem', '5xl': '2.5rem' },
+      },
+    },
+  };
+</script>
+
+<!-- Motion stack -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<style>
+  :root {
+    --grad:      linear-gradient(90deg,#A855F7 0%,#6366F1 50%,#EC4899 100%);
+    --grad-soft: linear-gradient(135deg,rgba(168,85,247,.25),rgba(99,102,241,.15),rgba(236,72,153,.25));
+  }
+
+  html, body { background: #000; }
+  body {
+    color: #F5F5F7;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+  html.lenis { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+  ::selection { background: rgba(168,85,247,.4); color:#fff; }
+
+  /* ——— Progress bar ——— */
+  #progress {
+    position: fixed; left:0; top:0; right:0; height:2px;
+    transform: scaleX(0); transform-origin: 0 50%;
+    background: var(--grad);
+    z-index: 60;
+    box-shadow: 0 0 20px rgba(168,85,247,.6);
+  }
+
+  /* ——— Section dots nav ——— */
+  .sidenav {
+    position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 14px;
+    z-index: 55; opacity: 0; pointer-events: none;
+    transition: opacity .4s;
+  }
+  .sidenav.visible { opacity: 1; pointer-events: auto; }
+  .sidenav a {
+    width: 8px; height: 8px; border-radius: 99px;
+    background: rgba(255,255,255,.2);
+    transition: width .35s cubic-bezier(.2,.7,.2,1), background .35s, transform .35s;
+    position: relative;
+  }
+  .sidenav a:hover { background: rgba(255,255,255,.5); }
+  .sidenav a.active {
+    width: 22px;
+    background: linear-gradient(90deg,#A855F7,#EC4899);
+    box-shadow: 0 0 12px rgba(236,72,153,.7);
+  }
+  .sidenav a span {
+    position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+    font-size: 10px; text-transform: uppercase; letter-spacing: .2em;
+    color: rgba(255,255,255,.6);
+    opacity: 0; pointer-events: none;
+    white-space: nowrap;
+    transition: opacity .3s;
+  }
+  .sidenav a:hover span { opacity: 1; }
+
+  /* ——— Gradient text ——— */
+  .text-grad {
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    background-size: 200% 100%;
+    animation: shimmer 8s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* ——— Ambient glows ——— */
+  .glow {
+    position: absolute; pointer-events: none;
+    filter: blur(100px); opacity: .5; z-index: 0;
+    will-change: transform;
+  }
+  .glow-purple { background: radial-gradient(circle, #A855F7 0%, transparent 60%); }
+  .glow-blue   { background: radial-gradient(circle, #3B82F6 0%, transparent 60%); }
+  .glow-pink   { background: radial-gradient(circle, #EC4899 0%, transparent 60%); }
+
+  /* ——— Mouse glow ——— */
+  #cursor-glow {
+    position: fixed; top: 0; left: 0;
+    width: 520px; height: 520px;
+    transform: translate(-50%,-50%);
+    pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, rgba(168,85,247,.12) 0%, transparent 60%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity .6s;
+  }
+  @media (pointer: fine) { #cursor-glow { opacity: 1; } }
+
+  /* ——— Grid backdrop ——— */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+  }
+  .noise {
+    position: absolute; inset: 0; pointer-events: none; opacity: .04;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* ——— Glass cards ——— */
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .glass-hover {
+    transition:
+      transform .5s cubic-bezier(.2,.7,.2,1),
+      border-color .4s,
+      background .4s,
+      box-shadow .5s;
+  }
+  .glass-hover:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168,85,247,.4);
+    background: linear-gradient(180deg, rgba(168,85,247,.08), rgba(255,255,255,.02));
+    box-shadow:
+      0 20px 60px -20px rgba(168,85,247,.35),
+      0 0 0 1px rgba(168,85,247,.1) inset;
+  }
+
+  /* ——— Gradient border ——— */
+  .grad-border {
+    position: relative; border-radius: 9999px; background: #000;
+  }
+  .grad-border::before {
+    content:''; position:absolute; inset:0; padding:1px;
+    border-radius: inherit;
+    background: var(--grad);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ——— CTAs ——— */
+  .btn-primary {
+    position: relative;
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .9rem 1.6rem; border-radius: 999px;
+    color: #fff; font-weight: 600; font-size: .95rem;
+    background: var(--grad);
+    background-size: 200% 100%;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.08) inset,
+      0 20px 60px -20px rgba(168,85,247,.6),
+      0 8px 30px -12px rgba(236,72,153,.35);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background-position .6s;
+  }
+  .btn-primary:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.14) inset,
+      0 26px 90px -20px rgba(168,85,247,.9),
+      0 10px 40px -8px rgba(236,72,153,.6);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .9rem 1.4rem; border-radius: 999px;
+    color: #fff; font-weight: 500; font-size: .95rem;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+
+  /* ——— Pulse glow on CTA ——— */
+  .pulse-glow { position: relative; }
+  .pulse-glow::before {
+    content: ''; position: absolute; inset: -4px;
+    border-radius: 999px;
+    background: var(--grad);
+    filter: blur(18px); opacity: .6;
+    z-index: -1;
+    animation: pulseGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: .4; transform: scale(1); }
+    50%      { opacity: .75; transform: scale(1.06); }
+  }
+
+  /* ——— Phone mockup ——— */
+  .phone {
+    position: relative;
+    width: 280px; height: 580px;
+    border-radius: 48px;
+    background: linear-gradient(160deg,#23232b 0%, #0c0c10 60%, #1a1a22 100%);
+    padding: 10px;
+    box-shadow:
+      0 0 0 1.5px rgba(255,255,255,.06),
+      inset 0 0 0 1px rgba(255,255,255,.05),
+      0 40px 80px -20px rgba(0,0,0,.8),
+      0 60px 120px -40px rgba(168,85,247,.25);
+    will-change: transform;
+  }
+  .phone::before {
+    content:''; position:absolute; left:-2px; top:120px;
+    width:3px; height:60px; border-radius:2px;
+    background: linear-gradient(180deg,#2a2a34,#14141a);
+  }
+  .phone::after {
+    content:''; position:absolute; right:-2px; top:160px;
+    width:3px; height:90px; border-radius:2px;
+    background: linear-gradient(180deg,#2a2a34,#14141a);
+  }
+  .phone-screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 40px; overflow: hidden; background: #060608;
+  }
+  .phone-notch {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 28px;
+    background: #000; border-radius: 999px; z-index: 20;
+  }
+
+  /* Inner marquee inside phone (fake UI motion) */
+  .ui-marquee {
+    display: flex; gap: 8px;
+    animation: uiScroll 12s linear infinite;
+  }
+  @keyframes uiScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ——— Tablet mockup ——— */
+  .tablet {
+    position: relative;
+    width: min(560px, 90%); aspect-ratio: 4/3;
+    border-radius: 32px; padding: 14px;
+    background: linear-gradient(160deg,#23232b 0%, #0c0c10 60%, #1a1a22 100%);
+    box-shadow:
+      0 0 0 1.5px rgba(255,255,255,.06),
+      inset 0 0 0 1px rgba(255,255,255,.05),
+      0 40px 80px -20px rgba(0,0,0,.8),
+      0 60px 120px -40px rgba(99,102,241,.3);
+    transform-style: preserve-3d;
+  }
+  .tablet-screen {
+    width:100%; height:100%;
+    border-radius: 22px; overflow: hidden;
+    background: #060608; position: relative;
+  }
+
+  /* ——— Marquee strip ——— */
+  .marquee { display: flex; gap: 3rem; animation: marquee 40s linear infinite; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ——— Tokens canvas ——— */
+  #tokens-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: .9;
+  }
+
+  /* ——— Headings ——— */
+  .h-display {
+    font-family: 'Space Grotesk', Inter, sans-serif;
+    font-weight: 500; line-height: 1; letter-spacing: -.04em;
+  }
+
+  /* Hero word reveal wrapper */
+  .word {
+    display: inline-block; overflow: hidden;
+    vertical-align: top;
+  }
+  .word > span {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* Hair line */
+  .hair { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); }
+
+  /* Feature icon */
+  .feat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(168,85,247,.2), rgba(236,72,153,.1));
+    border: 1px solid rgba(168,85,247,.25);
+  }
+
+  /* Roadmap */
+  .timeline-dot {
+    width: 20px; height: 20px; border-radius: 999px;
+    will-change: transform, box-shadow;
+  }
+  .timeline-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s; }
+  .timeline-item:hover .timeline-card { transform: translateY(-6px); border-color: rgba(236,72,153,.35); }
+  .timeline-item:hover .timeline-dot { transform: scale(1.25); }
+
+  /* Roadmap scroll on mobile */
+  .roadmap-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent; }
+  .roadmap-scroll::-webkit-scrollbar { height: 6px; }
+  .roadmap-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 999px; }
+
+  /* scroll hint */
+  .scroll-hint {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.4);
+  }
+  .scroll-hint .bar {
+    width: 1px; height: 40px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.6));
+    position: relative; overflow: hidden;
+  }
+  .scroll-hint .bar::after {
+    content: ''; position: absolute; top: -40px; left: 0; width: 100%; height: 40px;
+    background: linear-gradient(180deg, transparent, #fff);
+    animation: scrollBar 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollBar {
+    0%   { top: -40px; }
+    100% { top: 40px; }
+  }
+
+  /* Counter stabilizer */
+  [data-count] { font-variant-numeric: tabular-nums; }
+
+  /* Bar chart (Influence Economy — Commerçants card) */
+  #economy-flow .bar {
+    border-radius: 4px;
+    background: linear-gradient(180deg, #A855F7 0%, rgba(168,85,247,.35) 100%);
+    box-shadow: 0 0 20px rgba(168,85,247,.35);
+  }
+  #economy-flow .bar:nth-child(3n+2) {
+    background: linear-gradient(180deg, #EC4899 0%, rgba(236,72,153,.35) 100%);
+    box-shadow: 0 0 20px rgba(236,72,153,.35);
+  }
+  #economy-flow .bar:nth-child(3n+3) {
+    background: linear-gradient(180deg, #6366F1 0%, rgba(99,102,241,.35) 100%);
+    box-shadow: 0 0 20px rgba(99,102,241,.35);
+  }
+
+  /* Reduce motion fallback */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .1s !important; }
+  }
+</style>
 </head>
+
 <body>
-    <!-- ========================================= -->
-    <!-- VERSION FRANÇAISE -->
-    <!-- ========================================= -->
 
-    <!-- Header Français -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <img src="logoody.svg" alt="ODY PRO" width="55" height="55">
-                </div>
-                <button class="hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav').classList.toggle('open')" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <nav class="nav">
-                    <a href="#tarifs" onclick="document.querySelector('.nav').classList.remove('open');document.querySelector('.hamburger').classList.remove('active')">Tarifs</a>
-                    <a href="#fonctionnalites" onclick="document.querySelector('.nav').classList.remove('open');document.querySelector('.hamburger').classList.remove('active')">Fonctionnalités</a>
-                    <a href="#offres" onclick="document.querySelector('.nav').classList.remove('open');document.querySelector('.hamburger').classList.remove('active')">Sites Internet</a>
-                    <a href="#community" onclick="document.querySelector('.nav').classList.remove('open');document.querySelector('.hamburger').classList.remove('active')">Réseaux Sociaux</a>
-                    <div class="language-selector">
-                        <select onchange="window.location.href=this.value">
-                            <option value="#fr-version" selected>🇫🇷 Français</option>
-                            <option value="index-en.html">🇬🇧 English</option>
-                            <option value="index-it.html">🇮🇹 Italiano</option>
-                            <option value="index-de.html">🇩🇪 Deutsch</option>
-                            <option value="index-ar.html">🇸🇦 العربية</option>
-                            <option value="index-zh.html">🇨🇳 中文</option>
-                        </select>
-                    </div>
-                </nav>
-            </div>
+<div id="progress"></div>
+<div id="cursor-glow"></div>
+
+<!-- side dot nav -->
+<nav class="sidenav" id="sidenav">
+  <a href="#top"     data-nav-dot="top"     aria-label="Hero"><span>Hero</span></a>
+  <a href="#b2c"     data-nav-dot="b2c"     aria-label="B2C"><span>B2C</span></a>
+  <a href="#b2b"     data-nav-dot="b2b"     aria-label="B2B"><span>B2B</span></a>
+  <a href="#economy" data-nav-dot="economy" aria-label="Economy"><span>Economy</span></a>
+  <a href="#revenue" data-nav-dot="revenue" aria-label="Revenue"><span>Revenue</span></a>
+  <a href="#roadmap" data-nav-dot="roadmap" aria-label="Roadmap"><span>Roadmap</span></a>
+  <a href="#cta"     data-nav-dot="cta"     aria-label="Join"><span>Join</span></a>
+</nav>
+
+<!-- ───────────── NAV ───────────── -->
+<header class="fixed inset-x-0 top-0 z-50 mt-1">
+  <div class="mx-auto max-w-7xl px-6 pt-4">
+    <nav class="glass rounded-full flex items-center justify-between pl-5 pr-2 py-2">
+      <a href="#top" class="flex items-center gap-2" aria-label="ODY">
+        <img src="images/Property 1=light.png" alt="ODY" class="h-6 w-auto" />
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm text-white/70">
+        <a href="#top"     class="hover:text-white transition">Hero</a>
+        <a href="#b2c"     class="hover:text-white transition">B2C</a>
+        <a href="#b2b"     class="hover:text-white transition">B2B</a>
+        <a href="#economy" class="hover:text-white transition">Influence</a>
+        <a href="#revenue" class="hover:text-white transition">Revenue</a>
+        <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
+        <a href="#cta"     class="hover:text-white transition">Join</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ───────────── 1 · HERO (HOOK) ───────────── -->
+<section id="top" class="relative min-h-screen flex items-center pt-28 pb-24 overflow-hidden">
+  <div class="absolute inset-0 grid-bg hero-grid"></div>
+  <div class="glow glow-purple hero-glow-a" style="width:560px;height:560px;top:-120px;left:-120px;"></div>
+  <div class="glow glow-pink   hero-glow-b" style="width:460px;height:460px;top:10%;right:-100px;opacity:.4;"></div>
+  <div class="glow glow-blue   hero-glow-c" style="width:600px;height:600px;bottom:-200px;left:20%;opacity:.35;"></div>
+  <div class="noise"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <!-- Left -->
+    <div>
+      <div class="hero-logo relative inline-block mb-6 opacity-0">
+        <div class="absolute inset-0 -m-6 rounded-full bg-gradient-to-br from-fuchsia-500/40 via-indigo-500/30 to-pink-500/40 blur-2xl"></div>
+        <img src="images/Property 1=light.png" alt="ODY" class="relative h-14 md:h-16 w-auto" />
+      </div>
+
+      <div class="hero-badge grad-border inline-block mb-8 ml-4 align-middle opacity-0">
+        <div class="flex items-center gap-2 px-4 py-1.5 text-xs text-white/70">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Pitch deck · Avril
         </div>
-    </header>
+      </div>
 
-    <!-- Hero Section -->
-    <section id="fr-version" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-logo">
-                    <img src="logoody.svg" alt="ODY PRO" width="120" height="120">
-                </div>
-                <h1 class="hero-title">
-                    <span class="gradient-text">La solution tout-en-un</span><br>
-                    pour développer votre commerce
-                </h1>
-            </div>
+      <!-- word-by-word headline -->
+      <h1 class="h-display text-[clamp(2.75rem,7vw,6rem)]">
+        <span class="word"><span class="hero-word">Révolutionner</span></span><br/>
+        <span class="word"><span class="hero-word">le&nbsp;</span></span><span class="word"><span class="hero-word text-grad">lifestyle</span></span>
+      </h1>
+
+      <p class="hero-sub mt-8 max-w-xl text-lg text-white/60 leading-relaxed opacity-0">
+        ODY unifie les outils des commerces et l'expérience des consommateurs
+        au sein d'une même plateforme. Un seul écosystème. Des centaines d'usages.
+      </p>
+
+    </div>
+
+    <!-- Right: phone mockup -->
+    <div class="relative flex justify-center lg:justify-end">
+      <div class="absolute inset-0 -m-8 rounded-[50%] bg-gradient-to-br from-fuchsia-500/30 via-indigo-500/20 to-pink-500/30 blur-3xl hero-halo"></div>
+
+      <div class="hero-phone relative w-[320px] md:w-[400px] lg:w-[440px] aspect-[3/4] rounded-[44px] overflow-hidden"
+           id="hero-phone"
+           style="box-shadow: 0 60px 140px -40px rgba(168,85,247,.45), 0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);">
+        <img src="images/young_woman_sitting_in_a_trend_Nano_Banana_2_18804.jpg"
+             alt="Expérience lifestyle ODY"
+             class="absolute inset-0 w-full h-full object-cover scale-105"
+             fetchpriority="high" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+      </div>
+
+      <!-- Floating notifs -->
+      <div class="hero-notif-a hidden md:flex glass absolute -left-6 top-12 rounded-2xl p-3 pr-5 items-center gap-3 opacity-0">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 grid place-items-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8a2 2 0 0 0-2-2h-5l-2-3H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8"/><circle cx="18" cy="18" r="3"/><path d="M18 15v3l2 1"/></svg>
         </div>
-    </section>
-
-    <!-- Tableau unifié des tarifs -->
-    <section id="tarifs" class="comparison-table">
-        <div class="container">
-            <h2 class="section-title blur-text-animated" data-text="Grille tarifaire ODY">Grille tarifaire ODY</h2>
-
-            <div class="table-wrapper">
-                <table class="pricing-table">
-                    <thead>
-                        <tr>
-                            <th class="feature-column">Offres &amp; Services</th>
-                            <th class="highlight-column">
-                                <span class="badge diamond">Premium</span><br>
-                                <span class="price">99 €/mois</span><br>
-                                <span class="small">engagement 1 an</span><br>
-                                <span class="small">Frais de mise en place 159€</span>
-                            </th>
-                            <th class="highlight-column premium">
-                                <span class="badge ultim">Ultime</span><br>
-                                <span class="price">800 €/mois</span><br>
-                                <span class="small">engagement 1 an</span><br>
-                                <span class="small">Frais de mise en place 159€</span>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Section 1: Fonctionnalités -->
-                        <tr class="section-separator">
-                            <td colspan="3"><strong>FONCTIONNALITÉS – Prix abonnement mensuel <span class="small">HT</span></strong></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Partenariats fournisseurs</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Statistiques &amp; Analytics</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Click &amp; Collect</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Réservation en ligne</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Commande par QR code à table</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Carte de fidélité digitale</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Jeux concours / Tirages au sort</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">
-                                Chatbot IA<br>
-                                <span class="small">Frais de mise en place sur devis</span>
-                            </td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-
-                        <tr>
-                            <td class="feature-name">Logiciel de caisse certifié NF525</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-
-                        <!-- Section 2: Sites internet pro -->
-                        <tr class="section-separator">
-                            <td colspan="3"><strong>SITES INTERNET <span class="small">HT</span></strong></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">
-                                Site internet Basique<br>
-                                <span class="small">Frais de mise en place</span>
-                            </td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">
-                                Site internet Premium<br>
-                                <span class="small">Frais de mise en place</span>
-                            </td>
-                            <td class="highlight-column">500 €</td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Entretien &amp; maintenance du site</td>
-                            <td class="highlight-column"><span class="check">✓</span></td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-
-                        <!-- Section 3: Community Management -->
-                        <tr class="section-separator">
-                            <td colspan="3"><strong>COMMUNITY MANAGEMENT <span class="small">HT</span></strong> <span class="small">* Frais de collaboration influenceurs non inclus</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Pack Essentielle</td>
-                            <td class="highlight-column">749€ /mois</td>
-                            <td class="highlight-column premium"><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td class="feature-name">Pack Premium</td>
-                            <td class="highlight-column">1349€ /mois</td>
-                            <td class="highlight-column premium">550€ /mois</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="text-xs">
+          <div class="font-medium">Nouvelle réservation</div>
+          <div class="text-white/50">+42 € · il y a 2s</div>
         </div>
-    </section>
+      </div>
 
-    <!-- Fonctionnalités Section -->
-    <section id="fonctionnalites" class="features-section">
-        <div class="container">
-            <h2 class="features-main-title">Nos fonctionnalités</h2>
-            <h3 class="features-subtitle">pensées pour faire grandir votre business</h3>
-
-            <div class="features-cards-grid">
-                <!-- Card 1 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/reservation.svg" alt="Réservations">
-                    </div>
-                    <h4 class="feature-title">Réservations de tables</h4>
-                    <p class="feature-description">Système de réservation intelligent avec disponibilité en temps réel, confirmations automatisées et gestion client fluide.</p>
-                    <ul class="feature-list">
-                        <li>Disponibilités en temps réel</li>
-                        <li>Suivi des préférences clients</li>
-                        <li>Emails de confirmation automatiques</li>
-                        <li>Gestion de liste d'attente</li>
-                        <li>Protection contre les désistées</li>
-                    </ul>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/click.svg" alt="Click & Collect">
-                    </div>
-                    <h4 class="feature-title">Click & Collect</h4>
-                    <p class="feature-description">Commandes de retrait simplifiées avec planification, notifications et suivi efficace des commandes pour votre équipe.</p>
-                    <ul class="feature-list">
-                        <li>Planification de retrait intégrée</li>
-                        <li>Notifications clients</li>
-                        <li>Suivi de préparation des commandes</li>
-                        <li>Gestion du flux de travail personnel</li>
-                        <li>Gestion d'inventaire</li>
-                    </ul>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/statistique.svg" alt="Statistiques">
-                    </div>
-                    <h4 class="feature-title">Statistiques & Analytics</h4>
-                    <p class="feature-description">Pilotez votre activité grâce à des données claires et exploitables.</p>
-                    <ul class="feature-list">
-                        <li>Suivi des performances en temps réel</li>
-                        <li>Analyse des ventes et des comportements</li>
-                        <li>Indicateurs clés simples et lisibles</li>
-                        <li>Aide à la prise de décision</li>
-                        <li>Optimisation continue de vos résultats</li>
-                    </ul>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/qrcode.svg" alt="QR Code">
-                    </div>
-                    <h4 class="feature-title">Commande par QR Code</h4>
-                    <p class="feature-description">Service de table sans contact où les clients scannent les QR codes sur votre parcours/ les menus et passent commande instantanément.</p>
-                    <ul class="feature-list">
-                        <li>Technologie de commande par scan</li>
-                        <li>Affichage de menu numérique</li>
-                        <li>Suivi des commandes en temps réel</li>
-                        <li>Intégration des paiements</li>
-                        <li>Intégration cuisine</li>
-                    </ul>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/qrcode.svg" alt="Roulette QR Code">
-                    </div>
-                    <h4 class="feature-title">Roulette QR Code – Google</h4>
-                    <p class="feature-description">Transformez chaque client satisfait en avis Google grâce à une expérience ludique et incitative.</p>
-                    <ul class="feature-list">
-                        <li>QR code à scanner en caisse ou à table</li>
-                        <li>Roulette digitale personnalisable</li>
-                        <li>Augmentation rapide du nombre d'avis</li>
-                        <li>Amélioration de votre visibilité sur Google</li>
-                        <li>Redirection vers votre fiche Google Avis</li>
-                    </ul>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/cartefidelité.svg" alt="Carte de fidélité">
-                    </div>
-                    <h4 class="feature-title">Carte de fidélité digitale</h4>
-                    <p class="feature-description">Fidélisez vos clients sans carte physique grâce à un système simple, moderne et efficace.</p>
-                    <ul class="feature-list">
-                        <li>Carte de fidélité 100 % digitale</li>
-                        <li>Accumulation automatique de points</li>
-                        <li>Récompenses personnalisables</li>
-                        <li>Augmentation de la récurrence de visite</li>
-                        <li>Suivi des clients fidèles</li>
-                    </ul>
-                </div>
-
-                <!-- Card 7 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <img src="images/chatbot.svg" alt="Chatbot IA">
-                    </div>
-                    <h4 class="feature-title">Chatbot IA</h4>
-                    <p class="feature-description">Un assistant intelligent disponible 24/7 pour répondre aux questions de vos clients et automatiser les demandes fréquentes.</p>
-                    <ul class="feature-list">
-                        <li>Réponses automatiques aux questions</li>
-                        <li>Informations en temps réel</li>
-                        <li>Réduction des appels et messages entrants</li>
-                        <li>Amélioration de l'expérience client</li>
-                        <li>Personnalisation selon votre activité</li>
-                    </ul>
-                </div>
-
-                <!-- Card 8 -->
-                <div class="feature-card">
-                    <div class="coming-soon-badge">À venir</div>
-                    <div class="feature-icon">
-                        <img src="images/jeux.svg" alt="Jeux">
-                    </div>
-                    <h4 class="feature-title">Jeux & tirages au sort</h4>
-                    <p class="feature-description">Animez votre communauté et boostez votre visibilité avec des actions marketing engageantes.</p>
-                    <ul class="feature-list">
-                        <li>Création de jeux concours personnalisés</li>
-                        <li>Tirages au sort automatisés</li>
-                        <li>Collecte de contacts clients</li>
-                        <li>Augmentation de l'engagement</li>
-                        <li>Outil idéal pour les réseaux sociaux</li>
-                    </ul>
-                </div>
-
-                <!-- Card 9 -->
-                <div class="feature-card">
-                    <div class="coming-soon-badge">À venir</div>
-                    <div class="feature-icon">
-                        <img src="images/partenariat.svg" alt="Partenariats">
-                    </div>
-                    <h4 class="feature-title">Partenariats fournisseurs</h4>
-                    <p class="feature-description">Bénéficiez de partenaires négociés pour vous, afin de réduire vos coûts et maximiser votre rentabilité.</p>
-                    <ul class="feature-list">
-                        <li>Accès à des tarifs préférentiels et négociés</li>
-                        <li>Sélection rigoureuse de partenaires fiables</li>
-                        <li>Meilleur rapport qualité / prix</li>
-                        <li>Gain de temps sur la recherche</li>
-                        <li>Réduction directe des coûts fournisseurs</li>
-                    </ul>
-                </div>
-
-                <!-- Card 10 -->
-                <div class="feature-card">
-                    <div class="coming-soon-badge">À venir</div>
-                    <div class="feature-icon">
-                        <img src="images/affiliation.svg" alt="Affiliation Influenceurs">
-                    </div>
-                    <h4 class="feature-title">Affiliation avec Influenceurs</h4>
-                    <p class="feature-description">Développez votre visibilité et vos ventes grâce à des créateurs de contenu adaptés à votre activité.</p>
-                    <ul class="feature-list">
-                        <li>Mise en relation avec des influenceurs ciblés</li>
-                        <li>Système d'affiliation à la performance</li>
-                        <li>Augmentation de la visibilité et de la notoriété</li>
-                        <li>Collaboration simple, encadrée et mesurable</li>
-                        <li>Génération de trafic qualifié</li>
-                    </ul>
-                </div>
-
-                <!-- Card 11 -->
-                <div class="feature-card">
-                    <div class="coming-soon-badge">À venir</div>
-                    <div class="feature-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Panier repas / Bento box -->
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="
-                                M7 6
-                                H17
-                                C18.1046 6 19 6.8954 19 8
-                                V19
-                                C19 20.1046 18.1046 21 17 21
-                                H7
-                                C5.8954 21 5 20.1046 5 19
-                                V8
-                                C5 6.8954 5.8954 6 7 6
-                                Z
-
-                                M5 10
-                                H19
-                                V11
-                                H5
-                                V10
-                                Z
-
-                                M11.5 11
-                                H12.5
-                                V21
-                                H11.5
-                                V11
-                                Z
-
-                                M7 3
-                                H17
-                                V6
-                                H16
-                                V4
-                                H8
-                                V6
-                                H7
-                                V3
-                                Z
-                            " fill="#8B5CF6"/>
-
-                            <!-- Compartiments bento (détails simples) -->
-                            <path d="M6.8 12.6H10.6V15.6H6.8V12.6Z" fill="#8B5CF6" opacity="0.55"/>
-                            <path d="M13.4 12.6H17.2V15.6H13.4V12.6Z" fill="#8B5CF6" opacity="0.55"/>
-                            <path d="M6.8 16.4H10.6V19.4H6.8V16.4Z" fill="#8B5CF6" opacity="0.35"/>
-                        </svg>
-                    </div>
-                    <h4 class="feature-title">Vente de paniers anti-gaspillage</h4>
-                    <p class="feature-description">Valorisez vos invendus tout en attirant de nouveaux clients sensibles aux bons plans et à l'écologie.</p>
-                    <ul class="feature-list">
-                        <li>Vente des invendus à prix réduit</li>
-                        <li>Réduction du gaspillage alimentaire</li>
-                        <li>Génération de chiffre d'affaires additionnel</li>
-                        <li>Gestion simple et rapide des paniers</li>
-                        <li>Image écoresponsable et engagée</li>
-                    </ul>
-                </div>
-
-                <!-- Card 12 -->
-                <div class="feature-card">
-                    <div class="coming-soon-badge">À venir</div>
-                    <div class="feature-icon">
-                        <img src="images/billet.svg" alt="Vente de billets événementiels">
-                    </div>
-                    <h4 class="feature-title">Vente de billets événementiels</h4>
-                    <p class="feature-description">
-                        Créez, diffusez et vendez vos événements directement depuis la plateforme pour remplir vos salles et dynamiser votre communauté.
-                    </p>
-                    <ul class="feature-list">
-                        <li>Création et vente de billets en ligne</li>
-                        <li>Gestion des événements (dates, quotas, tarifs)</li>
-                        <li>Paiement sécurisé et billets digitaux</li>
-                        <li>Promotion automatique auprès des utilisateurs locaux</li>
-                        <li>Augmentation de la fréquentation et du chiffre d'affaires</li>
-                    </ul>
-                </div>
-            </div>
+      <div class="hero-notif-b hidden md:flex glass absolute -right-4 bottom-24 rounded-2xl p-3 pr-5 items-center gap-3 opacity-0">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 grid place-items-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 12h14"/></svg>
         </div>
-    </section>
-
-    <!-- Website Packages -->
-    <section id="offres" class="website-packages">
-        <div class="container">
-            <h2 class="section-title">Offres Sites Internet</h2>
-
-            <div class="packages-grid">
-                <!-- Offre 1 -->
-                <div class="package-card">
-                    <div class="package-header">
-                        <h3>Site web Essentiel</h3>
-                        <div class="package-price">380 € <span>HT</span></div>
-                    </div>
-                    <p class="package-description">
-                        Lancez rapidement votre présence en ligne avec un site clair, moderne et efficace.
-                    </p>
-                    <ul class="package-features">
-                        <li>Site vitrine moderne et adapté à tous les écrans</li>
-                        <li>Personnalisation simple</li>
-                        <li>Intégration de vos contenus (textes, images, galerie)</li>
-                    </ul>
-                </div>
-
-                <!-- Offre 2 -->
-                <div class="package-card featured">
-                    <div class="popular-badge">Le plus populaire</div>
-                    <div class="package-header">
-                        <h3>Site web Premium</h3>
-                        <div class="package-price">980 € <span>HT</span></div>
-                    </div>
-                    <p class="package-description">
-                        Une solution digitale premium et entièrement personnalisée, qui valorise votre image, renforce votre crédibilité auprès de vos clients et soutient la croissance de votre activité.
-                    </p>
-                    <ul class="package-features">
-                        <li>Site multi-pages moderne et adapté à tous les écrans</li>
-                        <li>Design 100 % personnalisé</li>
-                        <li>Intégration de vos contenus (textes, images, galerie)</li>
-                        <li>Animation dynamique du site</li>
-                        <li>Référencement Google optimisé pour améliorer votre visibilité</li>
-                    </ul>
-                </div>
-
-                <!-- Offre 3 -->
-                <div class="package-card premium-package">
-                    <div class="premium-badge">Le plus premium</div>
-                    <div class="package-header">
-                        <h3>Sur devis</h3>
-                    </div>
-                    <p class="package-description">
-                        Une solution digitale haut de gamme, entièrement sur mesure, offrant une infinité de fonctionnalités et de possibilités pour accompagner durablement la croissance de votre projet.
-                    </p>
-                    <ul class="package-features">
-                        <li>Développement entièrement personnalisé selon vos besoins</li>
-                        <li>Fonctionnalités spécifiques adaptées à votre activité</li>
-                        <li>Accompagnement stratégique et gestion de projet dédiée</li>
-                        <li>Création site E commerce</li>
-                        <li>Effet speciaux 2D ou 3D</li>
-                        <li>Optimisation SEO approfondie pour un positionnement durable</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Maintenance -->
-            <div class="maintenance-section">
-                <div class="maintenance-card">
-                    <div class="maintenance-header">
-                        <h3>Maintenance & support continu</h3>
-                        <div class="maintenance-price">19,90 € <span>/ mois</span></div>
-                    </div>
-                    <p class="maintenance-description">
-                        Nous gérons la technique pour que vous puissiez vous concentrer sur votre activité.
-                    </p>
-                    <ul class="maintenance-features">
-                        <li>Gestion du nom de domaine</li>
-                        <li>Hébergement sécurisé et surveillance du site</li>
-                        <li>Mises à jour techniques régulières</li>
-                        <li>Support réactif et assistance continue</li>
-                        <li>Petits ajustements et modifications inclus</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="text-xs">
+          <div class="font-medium">+128 tokens</div>
+          <div class="text-white/50">Campagne active</div>
         </div>
-    </section>
+      </div>
 
-
-    <!-- Community Management -->
-    <section id="community" class="community-management">
-        <div class="container">
-            <h2 class="section-title">Community Management</h2>
-
-            <div class="cm-grid">
-                <div class="cm-card">
-                    <div class="cm-header">
-                        <span class="cm-badge essential">Pack Essentiel</span>
-                        <div class="cm-price">799 € <span>HT / mois</span></div>
-                    </div>
-                    <ul class="cm-features">
-                        <li>Gestion des comptes Instagram & TikTok</li>
-                        <li>Shooting photo & vidéo professionnel</li>
-                        <li>9 à 12 contenus par mois (posts, reels, vidéos courtes)</li>
-                        <li>Ligne éditoriale claire et cohérente avec votre marque</li>
-                        <li>1 à 2 propositions de collaborations avec influenceurs (frais non inclus)</li>
-                    </ul>
-                </div>
-
-                <div class="cm-card premium-cm">
-                    <div class="cm-header">
-                        <span class="cm-badge premium">Pack Premium</span>
-                        <div class="cm-price">1 499 € <span>HT / mois</span></div>
-                    </div>
-                    <ul class="cm-features">
-                        <li>Gestion des comptes Instagram & TikTok</li>
-                        <li>Shooting photo & vidéos professionnel Premium</li>
-                        <li>16 à 20 contenus par mois (posts, reels, vidéos courtes)</li>
-                        <li>Stratégie marketing social media avancée</li>
-                        <li>2 à 4 propositions de collaborations avec influenceurs ciblés (frais non inclus)</li>
-                        <li>Analyse continue et optimisation des performances</li>
-                        <li>Rapport mensuel détaillé (statistiques, évolution, recommandations)</li>
-                    </ul>
-                </div>
-            </div>
+      <div class="hero-notif-c hidden md:flex glass absolute left-0 -bottom-4 rounded-2xl p-3 pr-5 items-center gap-3 opacity-0">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-fuchsia-500 to-amber-400 grid place-items-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
         </div>
-    </section>
-
-    <!-- Value Proposition -->
-    <section class="value-prop">
-        <div class="container">
-            <div class="value-content">
-                <h2 class="section-title">Pensé pour les commerces,<br>par des experts du terrain</h2>
-                <p class="section-description">
-                    ODY PRO aide les commerces à attirer plus de clients, augmenter leurs ventes
-                    et automatiser leur présence digitale, sans complexité.
-                </p>
-
-                <div class="value-list">
-                    <div class="value-item">
-                        <div class="value-check">✓</div>
-                        <div class="value-text">
-                            <h4>Être trouvé facilement par vos clients locaux</h4>
-                            <p>Optimisation SEO locale et référencement Google inclus</p>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-check">✓</div>
-                        <div class="value-text">
-                            <h4>Automatiser et éviter les pertes de temps</h4>
-                            <p>Réservations, commandes et gestion automatisées</p>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-check">✓</div>
-                        <div class="value-text">
-                            <h4>Fidéliser vos clients et augmenter leur fréquence de visite</h4>
-                            <p>Carte de fidélité digitale et jeux concours intégrés</p>
-                        </div>
-                    </div>
-
-                    <div class="value-item">
-                        <div class="value-check">✓</div>
-                        <div class="value-text">
-                            <h4>Vous concentrer sur votre activité, pas sur la technique</h4>
-                            <p>Maintenance et mises à jour gérées pour vous</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="text-xs">
+          <div class="font-medium">+5 commandes</div>
+          <div class="text-white/50">Click &amp; Collect · en cours</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
 
-    <!-- ODY Presentation Section -->
-    <section class="ody-presentation">
-        <div class="container">
-            <div class="ody-presentation-grid">
-                <!-- Left Column -->
-                <div class="ody-left-column">
-                    <div class="ody-why-section">
-                        <h3 class="ody-section-title">Pourquoi les commerçants choisissent ODY?</h3>
+  <!-- marquee -->
+  <div class="absolute bottom-16 inset-x-0 overflow-hidden opacity-40">
+    <div class="marquee whitespace-nowrap text-white/40 font-display text-sm uppercase tracking-[0.3em]">
+      <span>Réservation</span><span>·</span><span>Click &amp; Collect</span><span>·</span><span>QR Code</span><span>·</span>
+      <span>CRM</span><span>·</span><span>Fidélité</span><span>·</span><span>Analytics</span><span>·</span>
+      <span>Tokens</span><span>·</span><span>Influence</span><span>·</span>
+      <span>Réservation</span><span>·</span><span>Click &amp; Collect</span><span>·</span><span>QR Code</span><span>·</span>
+      <span>CRM</span><span>·</span><span>Fidélité</span><span>·</span><span>Analytics</span><span>·</span>
+      <span>Tokens</span><span>·</span><span>Influence</span><span>·</span>
+    </div>
+  </div>
 
-                        <div class="ody-reasons-grid">
-                            <div class="ody-reason-card">
-                                <div class="ody-reason-number">01</div>
-                                <h4>Visibilité locale optimisée</h4>
-                                <p>Attirez plus de clients grâce à une présence digitale performante et ciblée</p>
-                            </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="bar"></div>
+  </div>
+</section>
 
-                            <div class="ody-reason-card">
-                                <div class="ody-reason-number">02</div>
-                                <h4>Conversion & fidélisation</h4>
-                                <p>Des outils puissants pour transformer vos visiteurs en clients réguliers</p>
-                            </div>
+<!-- ───────────── 2 · B2C (SOLUTION — part 1) ───────────── -->
+<section id="b2c" class="relative py-32 overflow-hidden">
+  <div class="glow glow-purple" style="width:700px;height:700px;top:-10%;right:-10%;opacity:.35;"></div>
+  <div class="glow glow-pink"   style="width:500px;height:500px;bottom:-10%;left:-5%;opacity:.3;"></div>
 
-                            <div class="ody-reason-card">
-                                <div class="ody-reason-number">03</div>
-                                <h4>Gestion simplifiée</h4>
-                                <p>Gagnez du temps au quotidien avec une plateforme intuitive et automatisée</p>
-                            </div>
+  <div class="relative z-10 mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="b2c-copy">
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50">Application</div>
+      <h2 data-reveal class="h-display mt-4 text-5xl md:text-6xl">
+        ODY <span class="text-grad">B2C</span>
+      </h2>
+      <p data-reveal class="mt-6 text-white/60 text-lg leading-relaxed max-w-xl">
+        Une application nouvelle génération qui combine découverte lifestyle et
+        influence digitale dans une expérience interactive et personnalisée.
+      </p>
+      <p data-reveal class="mt-4 text-white/50 leading-relaxed max-w-xl">
+        Les utilisateurs découvrent des lieux via du contenu, réservent, accèdent à
+        des offres, utilisent des coupons et gèrent leur fidélité — directement depuis
+        la plateforme.
+      </p>
 
-                            <div class="ody-reason-card">
-                                <div class="ody-reason-number">04</div>
-                                <h4>Solution complète</h4>
-                                <p>Une offre claire et abordable qui regroupe tous les outils essentiels</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="ody-right-column">
-                    <div class="ody-intro">
-                        <h1 class="ody-main-title">
-                            <span class="gradient-text-ody typed-text-ody"></span><br>
-                            <span class="typed-subtitle-ody"></span>
-                        </h1>
-                        <p class="ody-lead">
-                            ODY centralise la visibilité, la gestion et la fidélisation de votre commerce au sein d'une seule plateforme efficace et abordable
-                        </p>
-                    </div>
-
-                    <div class="ody-stats-banner">
-                        <div class="ody-stat-item">
-                            <div class="ody-stat-number">+50%</div>
-                            <div class="ody-stat-label">Visibilité en ligne</div>
-                        </div>
-                        <div class="ody-stat-item">
-                            <div class="ody-stat-number">24/7</div>
-                            <div class="ody-stat-label">Disponibilité</div>
-                        </div>
-                        <div class="ody-stat-item">
-                            <div class="ody-stat-number">-70%</div>
-                            <div class="ody-stat-label">Temps de gestion</div>
-                        </div>
-                        <div class="ody-stat-item">
-                            <div class="ody-stat-number">1</div>
-                            <div class="ody-stat-label">Solution unique</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="mt-10 grid grid-cols-2 gap-4 max-w-lg">
+        <div data-reveal class="glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-3">🎬</div>
+          <div class="font-semibold">Découverte vidéo</div>
+          <div class="text-sm text-white/50 mt-1">Un feed lifestyle qui inspire.</div>
         </div>
-    </section>
-
-    <!-- Conclusion Section -->
-    <section class="conclusion-section">
-        <div class="container">
-            <div class="ody-impact">
-                <h3 class="ody-impact-title">Un seul outil, un vrai impact</h3>
-                <p class="ody-impact-description">
-                    ODY transforme votre présence en ligne en levier de croissance, sans complexité ni budgets excessifs.
-                </p>
-
-                <div class="ody-benefits-list">
-                    <div class="ody-benefit-item">
-                        <svg class="ody-benefit-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span class="ody-benefit-text">Plus de visibilité</span>
-                    </div>
-                    <div class="ody-benefit-item">
-                        <svg class="ody-benefit-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span class="ody-benefit-text">Plus de clients</span>
-                    </div>
-                    <div class="ody-benefit-item">
-                        <svg class="ody-benefit-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span class="ody-benefit-text">Moins de gestion</span>
-                    </div>
-                    <div class="ody-benefit-item">
-                        <svg class="ody-benefit-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span class="ody-benefit-text">Un coût maîtrisé</span>
-                    </div>
-                </div>
-            </div>
+        <div data-reveal class="glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-3">📅</div>
+          <div class="font-semibold">Réservation</div>
+          <div class="text-sm text-white/50 mt-1">En deux tapes, en temps réel.</div>
         </div>
-    </section>
-
-    <!-- À propos de ODY -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2 class="section-title">À propos de ODY</h2>
-
-            <div class="about-content">
-                <div class="about-intro">
-                    <p class="about-lead">La plateforme digitale tout-en-un pour les commerces de proximité.</p>
-                </div>
-
-                <div class="about-timeline">
-                    <div class="about-step fade-in-up" style="--delay: 0">
-                        <div class="about-step-number">01</div>
-                        <div class="about-step-content">
-                            <h3>Le constat</h3>
-                            <p>Trop d'outils, trop de plateformes. Les commerçants perdent du temps et de l'argent à jongler entre site web, réservations, avis, réseaux sociaux et commandes.</p>
-                        </div>
-                    </div>
-
-                    <div class="about-step fade-in-up" style="--delay: 1">
-                        <div class="about-step-number">02</div>
-                        <div class="about-step-content">
-                            <h3>La solution</h3>
-                            <p>Une seule plateforme pour tout centraliser. ODY donne aux commerçants le contrôle total sur leur présence digitale, leurs clients et leurs ventes.</p>
-                        </div>
-                    </div>
-
-                    <div class="about-step fade-in-up" style="--delay: 2">
-                        <div class="about-step-number">03</div>
-                        <div class="about-step-content">
-                            <h3>L'ambition</h3>
-                            <p>Offrir aux commerces locaux les mêmes outils que les grandes enseignes, adaptés à leur réalité et à leur budget.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="about-values fade-in-up" style="--delay: 3">
-                    <div class="about-value-item">
-                        <span class="about-value-icon">🍽️</span>
-                        <span>Nés de la restauration</span>
-                    </div>
-                    <div class="about-value-item">
-                        <span class="about-value-icon">💻</span>
-                        <span>Experts du digital</span>
-                    </div>
-                    <div class="about-value-item">
-                        <span class="about-value-icon">🤝</span>
-                        <span>Pensé pour les indépendants</span>
-                    </div>
-                </div>
-            </div>
+        <div data-reveal class="glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-3">🎟️</div>
+          <div class="font-semibold">Coupons</div>
+          <div class="text-sm text-white/50 mt-1">Offres géolocalisées instantanées.</div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <img src="logoody.svg" alt="ODY PRO" width="50" height="50">
-                    <p>La solution tout-en-un pour développer votre commerce</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Produit</h4>
-                        <a href="#fonctionnalites">Fonctionnalités</a>
-                        <a href="#tarifs">Tarifs</a>
-                        <a href="#offres">Offres</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Support</h4>
-                        <a href="#contact">Contact</a>
-                        <a href="#">Documentation</a>
-                        <a href="#">FAQ</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Légal</h4>
-                        <a href="#">Mentions légales</a>
-                        <a href="#">CGV</a>
-                        <a href="#">Confidentialité</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 ODY PRO. Tous droits réservés.</p>
-            </div>
+        <div data-reveal class="glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-3">⭐️</div>
+          <div class="font-semibold">Fidélité unifiée</div>
+          <div class="text-sm text-white/50 mt-1">Tous vos commerces, un seul wallet.</div>
         </div>
-    </footer>
+      </div>
+    </div>
 
+    <!-- Visuels produit + social (parallax) -->
+    <div class="relative h-[640px] flex items-center justify-center" id="b2c-phones">
+      <div class="absolute inset-0 rounded-[50%] bg-gradient-to-br from-purple-600/40 via-fuchsia-500/20 to-pink-500/30 blur-3xl"></div>
 
+      <img class="b2c-phone b2c-phone-front relative z-10 rounded-4xl max-h-[600px] max-w-full object-contain"
+           data-speed="-80"
+           src="images/three_floating_smartphones_ove_Nano_Banana_2_86061.jpg"
+           alt="Application ODY sur trois smartphones"
+           loading="lazy" />
+    </div>
+  </div>
 
-    <script src="script.js"></script>
+  <!-- Bannière cinématique : usage réel en ville -->
+  <div class="relative z-10 mx-auto max-w-7xl px-6 mt-24">
+    <div class="b2c-banner relative rounded-4xl overflow-hidden"
+         style="box-shadow: 0 60px 140px -40px rgba(168,85,247,.4), 0 0 0 1px rgba(255,255,255,.06) inset;">
+      <img src="images/change_lcran_du_telephone_par__Nano_Banana_2_68025.jpg"
+           class="w-full h-[420px] md:h-[520px] object-cover"
+           alt="Utilisateurs ODY en ville, Tokyo"
+           loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
+
+      <div class="absolute inset-0 p-8 md:p-14 flex flex-col justify-end md:justify-center max-w-xl">
+        <div data-reveal class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-[10px] uppercase tracking-[0.3em] text-white/70 self-start">
+          <span class="h-1.5 w-1.5 rounded-full bg-pink-400 animate-pulse"></span>
+          En live
+        </div>
+        <h3 data-reveal class="h-display text-3xl md:text-5xl mt-5 leading-[1.05]">
+          Une génération qui <span class="text-grad">découvre ensemble</span>.
+        </h3>
+        <p data-reveal class="mt-5 text-white/70 text-base md:text-lg max-w-md leading-relaxed">
+          ODY transforme chaque moment en expérience partagée — réservations, coupons,
+          recommandations d'influenceurs, directement dans la poche.
+        </p>
+        <div data-reveal class="mt-6 flex items-center gap-6 text-sm">
+          <div>
+            <div class="h-display text-2xl">+<span data-count="2140" data-format="space">0</span></div>
+            <div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Découvertes ce soir</div>
+          </div>
+          <div class="h-8 w-px bg-white/15"></div>
+          <div>
+            <div class="h-display text-2xl"><span data-count="48">0</span> villes</div>
+            <div class="text-[10px] uppercase tracking-widest text-white/50 mt-1">Actives en temps réel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 3 · B2B ───────────── -->
+<section id="b2b" class="relative py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  <div class="glow glow-blue" style="width:700px;height:700px;top:20%;left:-10%;opacity:.3;"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="max-w-3xl">
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50">Plateforme</div>
+      <h2 data-reveal class="h-display mt-4 text-5xl md:text-6xl">
+        Une plateforme <span class="text-grad">B2B</span><br/>tout-en-un.
+      </h2>
+      <p data-reveal class="mt-6 text-white/60 text-lg leading-relaxed">
+        ODY centralise tous les outils essentiels des commerces en une seule plateforme —
+        simplifiant la gestion, supprimant la fragmentation et optimisant la performance.
+      </p>
+    </div>
+
+    <div class="relative mt-20 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="relative flex justify-center" id="b2b-tablet-wrap">
+        <div class="absolute inset-0 -m-10 rounded-[40%] bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-fuchsia-500/30 blur-3xl"></div>
+
+        <div id="b2b-tablet" class="relative w-full max-w-[540px] rounded-[32px] overflow-hidden"
+             style="box-shadow: 0 60px 140px -40px rgba(99,102,241,.45), 0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08) inset;">
+          <img src="images/sur_lcran_remplace_par_cette_p_Nano_Banana_2_42106.jpg"
+               alt="Dashboard ODY B2B — centraliser commandes et réservations"
+               class="block w-full h-auto"
+               loading="lazy" />
+        </div>
+
+        <div class="hidden md:block glass absolute -top-4 -left-4 rounded-2xl p-3 pr-5 b2b-card-a">
+          <div class="text-[10px] text-white/50 uppercase tracking-widest">CRM</div>
+          <div class="text-sm font-semibold mt-1">+<span data-count="312">0</span> clients</div>
+        </div>
+        <div class="hidden md:block glass absolute bottom-4 -right-6 rounded-2xl p-3 pr-5 b2b-card-b">
+          <div class="text-[10px] text-white/50 uppercase tracking-widest">QR · Table 7</div>
+          <div class="text-sm font-semibold mt-1">Nouvelle commande</div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4" id="b2b-features">
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="font-semibold">Réservation</div>
+          <div class="text-sm text-white/50 mt-1">Gestion en temps réel, synchronisée partout.</div>
+        </div>
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div class="font-semibold">Click &amp; Collect</div>
+          <div class="text-sm text-white/50 mt-1">Commandes en ligne, retrait simplifié.</div>
+        </div>
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg>
+          </div>
+          <div class="font-semibold">QR code à table</div>
+          <div class="text-sm text-white/50 mt-1">Commande &amp; paiement sans friction.</div>
+        </div>
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="font-semibold">CRM client</div>
+          <div class="text-sm text-white/50 mt-1">Connaissez chaque client individuellement.</div>
+        </div>
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div class="font-semibold">Carte de fidélité</div>
+          <div class="text-sm text-white/50 mt-1">Programme digital, récompenses automatiques.</div>
+        </div>
+        <div class="feat-card glass glass-hover rounded-2xl p-5">
+          <div class="feat-icon mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg>
+          </div>
+          <div class="font-semibold">Analytics</div>
+          <div class="text-sm text-white/50 mt-1">Données actionnables, décisions immédiates.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 4 · INFLUENCE ECONOMY (OPPORTUNITY) ───────────── -->
+<section id="economy" class="relative py-32 overflow-hidden">
+  <canvas id="tokens-canvas"></canvas>
+  <div class="glow glow-pink"   style="width:600px;height:600px;top:-10%;left:10%;opacity:.35;"></div>
+  <div class="glow glow-purple" style="width:700px;height:700px;bottom:-20%;right:-10%;opacity:.35;"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <div data-reveal class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-[10px] uppercase tracking-[0.3em] text-white/60 mb-6">
+          <span class="h-1.5 w-1.5 rounded-full bg-pink-400 animate-pulse"></span>
+          Lifestyle · Influence
+        </div>
+
+        <h2 data-reveal class="h-display text-5xl md:text-6xl leading-[1.02]">
+          Lifestyle <span class="text-grad">+ Influence</span><br/>
+          Economy.
+        </h2>
+
+        <p data-reveal class="mt-8 text-white/70 text-lg leading-relaxed">
+          Un système de <span class="text-white font-semibold">tokens</span> — des crédits publicitaires.
+          Les commerçants les achètent pour promouvoir leur établissement.
+          Les influenceurs publient du contenu directement sur ODY et sont rémunérés
+          à la performance réelle qu'ils génèrent.
+        </p>
+
+        <div data-reveal class="mt-6 flex flex-wrap gap-2">
+          <span class="text-xs px-3 py-1.5 rounded-full glass text-white/75">Réservations</span>
+          <span class="text-xs px-3 py-1.5 rounded-full glass text-white/75">Commandes</span>
+          <span class="text-xs px-3 py-1.5 rounded-full glass text-white/75">Coupons activés</span>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 gap-4">
+          <div data-reveal class="glass glass-hover rounded-2xl p-5">
+            <div class="text-[10px] uppercase tracking-widest text-white/50">Attribution</div>
+            <div class="h-display text-2xl mt-2">100% interne</div>
+            <div class="text-sm text-white/50 mt-1">Chaque action mesurée en temps réel.</div>
+          </div>
+          <div data-reveal class="glass glass-hover rounded-2xl p-5"
+               style="background: linear-gradient(180deg, rgba(168,85,247,.08), rgba(236,72,153,.03)); border-color: rgba(168,85,247,.25);">
+            <div class="text-[10px] uppercase tracking-widest" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;">Conversion</div>
+            <div class="h-display text-2xl mt-2">Tokens → €</div>
+            <div class="text-sm text-white/50 mt-1">Convertibles en euros, sans friction.</div>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute inset-0 -m-8 rounded-[50%] bg-gradient-to-br from-fuchsia-500/30 via-purple-500/25 to-indigo-500/30 blur-3xl"></div>
+        <div class="relative rounded-4xl overflow-hidden"
+             id="economy-visual"
+             style="box-shadow: 0 50px 120px -30px rgba(168,85,247,.5), 0 0 0 1px rgba(255,255,255,.06) inset;">
+          <img src="images/digital_tokens_flowing_through_Nano_Banana_2_58602.jpg"
+               alt="Tokens numériques convertibles en euros"
+               class="block w-full h-auto"
+               loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-black/30 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 grid md:grid-cols-3 gap-6 relative" id="economy-flow">
+      <div class="flow-card glass rounded-3xl p-7">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">01 · Commerçants</div>
+        <div class="h-display text-3xl mt-3">Achètent des tokens</div>
+        <p class="text-sm text-white/55 mt-3">Budgets publicitaires natifs, convertibles en visibilité immédiate dans l'app.</p>
+        <div class="mt-6 h-28 rounded-2xl border border-white/10 p-4 flex items-end justify-between">
+          <div class="bar" style="--h:8;  width:12px; height:8px;"></div>
+          <div class="bar" style="--h:14; width:12px; height:14px;"></div>
+          <div class="bar" style="--h:10; width:12px; height:10px;"></div>
+          <div class="bar" style="--h:20; width:12px; height:20px;"></div>
+          <div class="bar" style="--h:12; width:12px; height:12px;"></div>
+          <div class="bar" style="--h:16; width:12px; height:16px;"></div>
+          <div class="bar" style="--h:24; width:12px; height:24px;"></div>
+        </div>
+      </div>
+
+      <div class="flow-card glass rounded-3xl p-7" style="background:linear-gradient(180deg,rgba(168,85,247,.08),rgba(236,72,153,.03));border-color:rgba(168,85,247,.25);">
+        <div class="text-[10px] uppercase tracking-widest" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;">02 · Influenceurs</div>
+        <div class="h-display text-3xl mt-3">Créent &amp; convertissent</div>
+        <p class="text-sm text-white/55 mt-3">Publient sur ODY. Rémunérés à la performance réelle : chaque action compte.</p>
+        <div class="mt-6 h-28 rounded-2xl border border-white/10 p-4 flex flex-col justify-center gap-2">
+          <div class="flex items-center gap-2 text-xs"><span class="h-2 w-2 rounded-full bg-pink-400"></span>Réservation générée <span class="ml-auto text-white/50">+€<span data-count="3">0</span></span></div>
+          <div class="flex items-center gap-2 text-xs"><span class="h-2 w-2 rounded-full bg-fuchsia-400"></span>Coupon activé <span class="ml-auto text-white/50">+€<span data-count="1">0</span></span></div>
+          <div class="flex items-center gap-2 text-xs"><span class="h-2 w-2 rounded-full bg-indigo-400"></span>Commande passée <span class="ml-auto text-white/50">+€<span data-count="5">0</span></span></div>
+        </div>
+      </div>
+
+      <div class="flow-card glass rounded-3xl p-7">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">03 · ODY</div>
+        <div class="h-display text-3xl mt-3">Mesure &amp; redistribue</div>
+        <p class="text-sm text-white/55 mt-3">Attribution native. Paiements automatiques. Tokens convertibles en euros.</p>
+        <div class="mt-6 h-28 rounded-2xl border border-white/10 p-4 grid grid-cols-2 gap-2">
+          <div class="rounded-xl p-3" style="background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(99,102,241,.15));border:1px solid rgba(168,85,247,.3);">
+            <div class="text-[9px] text-white/60 uppercase">Tokens</div>
+            <div class="text-sm font-semibold"><span data-count="12480" data-format="space">0</span></div>
+          </div>
+          <div class="rounded-xl p-3" style="background:linear-gradient(135deg,rgba(236,72,153,.25),rgba(168,85,247,.15));border:1px solid rgba(236,72,153,.3);">
+            <div class="text-[9px] text-white/60 uppercase">= Euros</div>
+            <div class="text-sm font-semibold">€ <span data-count="1248" data-format="space">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-24 text-center">
+      <div data-reveal class="inline-block px-5 py-1.5 rounded-full glass text-xs uppercase tracking-[0.3em] text-white/60">The new creator deal</div>
+      <blockquote class="h-display mt-6 text-3xl md:text-5xl max-w-4xl mx-auto leading-tight" id="quote-big">
+        <span class="q-line block">You don't just <span class="text-grad">create content</span>.</span>
+        <span class="q-line block">You generate <span class="text-grad">business</span>.</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 5 · REVENUE ───────────── -->
+<section id="revenue" class="relative py-32 overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="glow glow-blue" style="width:600px;height:600px;top:30%;right:-10%;opacity:.3;"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="max-w-3xl">
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50">Revenue Model</div>
+      <h2 data-reveal class="h-display mt-4 text-5xl md:text-6xl">
+        Un modèle basé sur la <span class="text-grad">performance</span>.
+      </h2>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-4" id="revenue-cards">
+      <div class="rev-card glass glass-hover rounded-3xl p-6">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">01</div>
+        <div class="h-display text-2xl mt-4">Abonnements B2B</div>
+        <p class="text-sm text-white/55 mt-3">Accès à la plateforme et aux outils pros.</p>
+        <div class="mt-6 h-1.5 rounded-full bg-white/5 overflow-hidden">
+          <div class="rev-bar h-full rounded-full" data-fill="80" style="width:0%;background:linear-gradient(90deg,#A855F7,#EC4899);"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs text-white/60">
+          <span>Récurrent</span>
+          <span><span data-count="80">0</span>%</span>
+        </div>
+      </div>
+      <div class="rev-card glass glass-hover rounded-3xl p-6">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">02</div>
+        <div class="h-display text-2xl mt-4">Vente de tokens</div>
+        <p class="text-sm text-white/55 mt-3">Crédits publicitaires, campagnes d'influence.</p>
+        <div class="mt-6 h-1.5 rounded-full bg-white/5 overflow-hidden">
+          <div class="rev-bar h-full rounded-full" data-fill="92" style="width:0%;background:linear-gradient(90deg,#EC4899,#A855F7);"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs text-white/60">
+          <span>Volume</span>
+          <span><span data-count="92">0</span>%</span>
+        </div>
+      </div>
+      <div class="rev-card glass glass-hover rounded-3xl p-6">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">03</div>
+        <div class="h-display text-2xl mt-4">Commissions</div>
+        <p class="text-sm text-white/55 mt-3">Sur les transactions générées dans l'app.</p>
+        <div class="mt-6 h-1.5 rounded-full bg-white/5 overflow-hidden">
+          <div class="rev-bar h-full rounded-full" data-fill="70" style="width:0%;background:linear-gradient(90deg,#6366F1,#A855F7);"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs text-white/60">
+          <span>Transactions</span>
+          <span><span data-count="70">0</span>%</span>
+        </div>
+      </div>
+      <div class="rev-card glass glass-hover rounded-3xl p-6">
+        <div class="text-[10px] uppercase tracking-widest text-white/50">04</div>
+        <div class="h-display text-2xl mt-4">Services premium</div>
+        <p class="text-sm text-white/55 mt-3">Expertise, intégrations, API enterprise.</p>
+        <div class="mt-6 h-1.5 rounded-full bg-white/5 overflow-hidden">
+          <div class="rev-bar h-full rounded-full" data-fill="60" style="width:0%;background:linear-gradient(90deg,#A855F7,#06B6D4);"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs text-white/60">
+          <span>Marge haute</span>
+          <span><span data-count="60">0</span>%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 text-center" id="revenue-tagline">
+      <div class="h-display text-3xl md:text-4xl max-w-3xl mx-auto leading-tight">
+        Chaque interaction devient <span class="text-grad">monétisable</span>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 6 · ROADMAP ───────────── -->
+<section id="roadmap" class="relative py-32 overflow-hidden">
+  <img src="images/futuristic_timeline_glowing_in_Nano_Banana_2_23487.jpg"
+       alt=""
+       aria-hidden="true"
+       class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none select-none"
+       style="mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%); mix-blend-mode: screen;"
+       loading="lazy" />
+  <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black pointer-events-none"></div>
+  <div class="glow glow-pink"   style="width:600px;height:600px;top:0;right:-10%;opacity:.25;"></div>
+  <div class="glow glow-purple" style="width:600px;height:600px;bottom:-10%;left:-10%;opacity:.25;"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6">
+    <div class="max-w-3xl">
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50">Roadmap</div>
+      <h2 data-reveal class="h-display mt-4 text-5xl md:text-6xl">
+        Un horizon <span class="text-grad">clair</span>.
+      </h2>
+      <p data-reveal class="mt-6 text-white/60 text-lg">
+        De 3 000 commerçants à un écosystème financier complet. Voici comment.
+      </p>
+    </div>
+
+    <div class="mt-24 relative" id="timeline">
+      <!-- SVG line drawn on scroll -->
+      <svg class="absolute inset-x-0 top-[50px] w-full h-4 pointer-events-none" viewBox="0 0 1200 20" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="timegrad" x1="0" x2="1">
+            <stop offset="0%"  stop-color="#EC4899"/>
+            <stop offset="50%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#6366F1"/>
+          </linearGradient>
+        </defs>
+        <path class="timeline-bg" d="M 0 10 L 1200 10" stroke="rgba(255,255,255,.08)" stroke-width="2" fill="none"/>
+        <path class="timeline-line" d="M 0 10 L 1200 10" stroke="url(#timegrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="grid md:grid-cols-4 gap-6 roadmap-scroll overflow-x-auto md:overflow-visible pb-2">
+
+        <div class="timeline-item relative pt-24 min-w-[260px]">
+          <div class="timeline-dot absolute top-[42px] left-0" style="background:#EC4899; box-shadow: 0 0 0 6px rgba(236,72,153,.15), 0 0 20px rgba(236,72,153,.8);"></div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50">Now</div>
+          <div class="h-display text-2xl mt-2">2026 · Q2</div>
+          <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>3 000 utilisateurs B2B</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>Lancement B2C — avril 2026</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>Nouvelle version B2B</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pt-24 min-w-[260px]">
+          <div class="timeline-dot absolute top-[42px] left-0" style="background:#EC4899; box-shadow: 0 0 0 6px rgba(236,72,153,.15), 0 0 20px rgba(236,72,153,.6);"></div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50">2026</div>
+          <div class="h-display text-2xl mt-2">Expansion</div>
+          <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>Déploiement dans 3 pays</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>Réseau d'influenceurs natif</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span>Marketplace de tokens</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pt-24 min-w-[260px]">
+          <div class="timeline-dot absolute top-[42px] left-0" style="background:#A855F7; box-shadow: 0 0 0 6px rgba(168,85,247,.15), 0 0 20px rgba(168,85,247,.6);"></div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50">2027</div>
+          <div class="h-display text-2xl mt-2">Scale</div>
+          <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span>5 000 B2B · 20 000 B2C</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span>Institution de paiement B2B</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span>ODY TPE — hardware natif</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span>Expansion massive</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item relative pt-24 min-w-[260px]">
+          <div class="timeline-dot absolute top-[42px] left-0" style="background:#6366F1; box-shadow: 0 0 0 6px rgba(99,102,241,.15), 0 0 20px rgba(99,102,241,.6);"></div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50">Future</div>
+          <div class="h-display text-2xl mt-2">Ecosystem</div>
+          <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span><span>Institution de paiement B2C</span></div>
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span><span>Full ecosystem — marketplace, crédit, loyalty global</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 7 · FINAL CTA ───────────── -->
+<section id="cta" class="relative py-40 overflow-hidden">
+  <div class="absolute inset-0" style="background:
+    radial-gradient(60% 60% at 50% 50%, rgba(168,85,247,.25) 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, rgba(236,72,153,.2) 0%, transparent 60%);"></div>
+  <div class="absolute inset-0 grid-bg"></div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+    <div data-reveal class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs uppercase tracking-[0.3em] text-white/60">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      Early partners program
+    </div>
+
+    <h2 data-reveal class="h-display mt-8 text-6xl md:text-8xl flex items-center justify-center gap-4 md:gap-6 flex-wrap">
+      <span>Join</span>
+      <span class="relative inline-flex items-center">
+        <span class="absolute inset-0 -m-8 rounded-full bg-gradient-to-br from-fuchsia-500/50 via-indigo-500/40 to-pink-500/50 blur-3xl"></span>
+        <img src="images/Property 1=light.png" alt="ODY" class="relative h-16 md:h-24 lg:h-28 w-auto" />
+      </span>
+      <span>.</span>
+    </h2>
+
+    <p data-reveal class="mt-8 text-white/60 text-xl max-w-2xl mx-auto">
+      Be early. Build the future of local lifestyle.
+    </p>
+
+    <div data-reveal class="mt-12 text-sm text-white/50 tracking-widest uppercase">
+      <a href="mailto:contact@ody.app?subject=Become%20a%20partner" class="hover:text-white transition">contact@ody.app</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───────────── FOOTER ───────────── -->
+<footer class="relative border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <img src="images/Property 1=light.png" alt="ODY" class="h-6 w-auto" />
+      <p class="text-xs text-white/40 mt-3 max-w-xs">Un seul écosystème pour le lifestyle local.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/60">
+      <a href="#b2c"     class="hover:text-white transition">B2C</a>
+      <a href="#b2b"     class="hover:text-white transition">B2B</a>
+      <a href="#economy" class="hover:text-white transition">Influence</a>
+      <a href="#revenue" class="hover:text-white transition">Revenue</a>
+      <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
+      <a href="#cta"     class="hover:text-white transition">Contact</a>
+    </div>
+
+    <div class="text-xs text-white/40">© 2026 ODY. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ═════════════════ MOTION ═════════════════ -->
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ——— Lenis smooth scroll ——— */
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    lerp: 0.1,
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // anchor links → Lenis scrollTo
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -20, duration: 1.4 });
+    });
+  });
+
+  /* ——— Progress bar ——— */
+  gsap.to('#progress', {
+    scaleX: 1, ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+  });
+
+  /* ——— Side nav dots — show after hero, highlight active section ——— */
+  const sidenav = document.getElementById('sidenav');
+  ScrollTrigger.create({
+    trigger: '#b2c', start: 'top 80%', end: 'bottom top',
+    onEnter: () => sidenav.classList.add('visible'),
+    onLeaveBack: () => sidenav.classList.remove('visible'),
+  });
+  const sections = ['top','b2c','b2b','economy','revenue','roadmap','cta'];
+  sections.forEach((id) => {
+    ScrollTrigger.create({
+      trigger: `#${id}`, start: 'top 50%', end: 'bottom 50%',
+      onToggle: (self) => {
+        document.querySelectorAll('[data-nav-dot]').forEach(d =>
+          d.classList.toggle('active', self.isActive && d.dataset.navDot === id));
+      }
+    });
+  });
+
+  /* ——— Cursor glow ——— */
+  const glow = document.getElementById('cursor-glow');
+  let gx = innerWidth/2, gy = innerHeight/2, tx = gx, ty = gy;
+  addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+  const animateGlow = () => {
+    gx += (tx - gx) * 0.08;
+    gy += (ty - gy) * 0.08;
+    glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animateGlow);
+  };
+  animateGlow();
+
+  /* ─────── HERO (scene 1) ─────── */
+  const heroTL = gsap.timeline({ defaults: { ease: 'power4.out' }});
+  heroTL
+    .to('.hero-logo',   { autoAlpha: 1, duration: 1 }, 0)
+    .from('.hero-logo', { y: 20, scale: .9, duration: 1, ease: 'power3.out' }, 0)
+    .from('.hero-word', { yPercent: 120, duration: 1.1, stagger: 0.07 }, 0.2)
+    .to('.hero-badge',  { autoAlpha: 1, y: 0, duration: .8 }, 0.25)
+    .from('.hero-badge',{ y: 14, duration: .8 }, 0.25)
+    .to('.hero-sub',    { autoAlpha: 1, duration: .9 }, 0.5)
+    .from('.hero-sub',  { y: 14, duration: .9 }, 0.5)
+    .from('.hero-phone',{ x: 80, y: 40, autoAlpha: 0, rotate: 4, duration: 1.4 }, 0.25)
+    .to('.hero-notif-a',{ autoAlpha: 1, duration: .7 }, 1.1)
+    .from('.hero-notif-a',{ x: -20, y: -10, duration: .7 }, 1.1)
+    .to('.hero-notif-b',{ autoAlpha: 1, duration: .7 }, 1.3)
+    .from('.hero-notif-b',{ x: 20, y: 10, duration: .7 }, 1.3)
+    .to('.hero-notif-c',{ autoAlpha: 1, duration: .7 }, 1.5)
+    .from('.hero-notif-c',{ x: -20, y: 10, duration: .7 }, 1.5);
+
+  // Floating phone (idle)
+  gsap.to('#hero-phone', { y: -14, duration: 4.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.hero-notif-a', { y: -8, duration: 3.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.hero-notif-b', { y:  8, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.hero-notif-c', { y: -6, duration: 3.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.hero-halo',    { scale: 1.05, duration: 6,   repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  // Hero scale/opacity as user scrolls out (cinematic dolly)
+  gsap.to('#hero-phone', {
+    scale: 1.18, y: -40,
+    scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
+  });
+  gsap.to('.hero-glow-a', { x: 140, y: 60,  scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }});
+  gsap.to('.hero-glow-b', { x: -120, y: 80, scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }});
+  gsap.to('.hero-glow-c', { x: 60, y: -80,  scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }});
+  gsap.to('.hero-grid',   { scale: 1.15,    scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }});
+
+  /* ─────── Generic reveal ─────── */
+  gsap.utils.toArray('[data-reveal]').forEach((el) => {
+    gsap.from(el, {
+      y: 28, autoAlpha: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  /* ─────── B2C — parallax phones + copy enter ─────── */
+  gsap.utils.toArray('.b2c-phone').forEach((el) => {
+    const speed = parseFloat(el.dataset.speed || '-60');
+    gsap.to(el, {
+      y: speed,
+      scrollTrigger: { trigger: '#b2c', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+  // copy slides in from left
+  gsap.from('.b2c-copy', {
+    x: -40, autoAlpha: 0, duration: 1.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#b2c', start: 'top 70%' }
+  });
+  // subtle rotation on front phone as you scroll past
+  gsap.to('.b2c-phone-front', {
+    rotate: 2, scale: 1.04,
+    scrollTrigger: { trigger: '#b2c', start: 'top 60%', end: 'bottom top', scrub: true }
+  });
+
+  // Ken Burns on B2C banner
+  gsap.fromTo('.b2c-banner img',
+    { scale: 1.08 },
+    { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.b2c-banner', start: 'top bottom', end: 'bottom top', scrub: true }});
+
+  /* ─────── B2B — tablet 3D rotate-in + feature stagger ─────── */
+  gsap.set('#b2b-tablet', { rotateY: -16, rotateX: 6, transformPerspective: 1200, transformOrigin: '50% 50%' });
+  gsap.to('#b2b-tablet', {
+    rotateY: 0, rotateX: 0,
+    scrollTrigger: { trigger: '#b2b', start: 'top 70%', end: 'center center', scrub: true }
+  });
+  gsap.from('#b2b-tablet', {
+    autoAlpha: 0, scale: .9, duration: 1.2, ease: 'power3.out',
+    scrollTrigger: { trigger: '#b2b', start: 'top 70%' }
+  });
+  // float
+  gsap.to('#b2b-tablet', { y: -10, duration: 5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  // Dashboard chart draw
+  const dashLine = document.getElementById('dash-line');
+  if (dashLine) {
+    const len = dashLine.getTotalLength();
+    gsap.set(dashLine, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(dashLine, {
+      strokeDashoffset: 0, ease: 'power2.inOut', duration: 2,
+      scrollTrigger: { trigger: '#b2b', start: 'top 55%' }
+    });
+    gsap.from('#dash-area', {
+      autoAlpha: 0, duration: 1.4, delay: .6,
+      scrollTrigger: { trigger: '#b2b', start: 'top 55%' }
+    });
+  }
+
+  // Floating tablet cards
+  gsap.from('.b2b-card-a', {
+    x: -40, y: -20, autoAlpha: 0, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#b2b', start: 'top 60%' }
+  });
+  gsap.from('.b2b-card-b', {
+    x: 40, y: 20, autoAlpha: 0, duration: 1, ease: 'power3.out', delay: .15,
+    scrollTrigger: { trigger: '#b2b', start: 'top 60%' }
+  });
+  gsap.to('.b2b-card-a', { y: -8, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.b2b-card-b', { y:  8, duration: 2.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  // Feature cards staggered pop (no idle float — static after reveal)
+  gsap.from('#b2b-features .feat-card', {
+    y: 40, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: 0.08,
+    scrollTrigger: { trigger: '#b2b-features', start: 'top 80%' }
+  });
+
+  /* ─────── Influence Economy — flow cards + counters + particles ─────── */
+  gsap.from('#economy-flow .flow-card', {
+    y: 50, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.15,
+    scrollTrigger: { trigger: '#economy-flow', start: 'top 75%' }
+  });
+  gsap.utils.toArray('#economy-flow .bar').forEach((b) => {
+    const h = parseFloat(b.style.getPropertyValue('--h'));
+    gsap.fromTo(b, { height: 0 }, {
+      height: h * 3, duration: 1.2, ease: 'power3.out',
+      scrollTrigger: { trigger: '#economy-flow', start: 'top 75%' }
+    });
+  });
+
+  // Quote lines reveal
+  gsap.from('#quote-big .q-line', {
+    y: 40, autoAlpha: 0, duration: 1.1, ease: 'power4.out', stagger: 0.18,
+    scrollTrigger: { trigger: '#quote-big', start: 'top 80%' }
+  });
+
+  /* ─────── Revenue — bars + counters ─────── */
+  gsap.from('#revenue-cards .rev-card', {
+    y: 40, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: 0.1,
+    scrollTrigger: { trigger: '#revenue-cards', start: 'top 80%' }
+  });
+  gsap.utils.toArray('.rev-bar').forEach((bar) => {
+    gsap.to(bar, {
+      width: `${bar.dataset.fill}%`,
+      duration: 1.8, ease: 'power3.out',
+      scrollTrigger: { trigger: bar, start: 'top 90%' }
+    });
+  });
+  gsap.from('#revenue-tagline', {
+    y: 20, autoAlpha: 0, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#revenue-tagline', start: 'top 85%' }
+  });
+
+  /* ─────── Roadmap — timeline draw + dots pop ─────── */
+  const tline = document.querySelector('.timeline-line');
+  if (tline) {
+    const len = tline.getTotalLength();
+    gsap.set(tline, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(tline, {
+      strokeDashoffset: 0, ease: 'none',
+      scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 80%', scrub: true }
+    });
+  }
+  gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+    const dot = item.querySelector('.timeline-dot');
+    const card = item.querySelector('.timeline-card');
+    gsap.from(dot, {
+      scale: 0, autoAlpha: 0, duration: .8, ease: 'back.out(2)',
+      scrollTrigger: { trigger: item, start: 'top 80%' }
+    });
+    gsap.from(card, {
+      y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', delay: .15,
+      scrollTrigger: { trigger: item, start: 'top 80%' }
+    });
+  });
+  // dot pulse
+  gsap.utils.toArray('.timeline-dot').forEach((d, i) => {
+    gsap.to(d, {
+      scale: 1.12, duration: 1.4 + i*0.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: i*0.25
+    });
+  });
+
+  /* ─────── Counters ─────── */
+  const fmt = (n, el) => {
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const f   = el.dataset.format;
+    if (f === 'k' && n >= 1000) return (n/1000).toFixed(n % 1000 === 0 ? 0 : 1).replace(/\.0$/,'') + 'K';
+    if (f === 'space') return Math.round(n).toLocaleString('fr-FR').replace(/,/g,' ');
+    return n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  };
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = parseFloat(el.dataset.count);
+    const obj = { v: 0 };
+    gsap.to(obj, {
+      v: end, duration: 2.2, ease: 'power3.out',
+      onUpdate: () => { el.textContent = fmt(obj.v, el); },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+    });
+  });
+
+  /* ─────── Token particles (canvas) ─────── */
+  const canvas = document.getElementById('tokens-canvas');
+  if (canvas && !reduced) {
+    const ctx = canvas.getContext('2d');
+    const section = document.getElementById('economy');
+    let W, H, dpr = Math.min(devicePixelRatio || 1, 2);
+    let particles = [];
+    let active = false;
+
+    const resize = () => {
+      const r = section.getBoundingClientRect();
+      W = canvas.clientWidth = section.clientWidth;
+      H = canvas.clientHeight = section.clientHeight;
+      canvas.width  = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    const spawn = () => {
+      const colors = ['#A855F7','#EC4899','#6366F1','#F472B6','#8B5CF6'];
+      particles.push({
+        x: -20,
+        y: Math.random() * H,
+        baseY: 0,
+        r: Math.random()*2.5 + 1.2,
+        vx: Math.random()*1.4 + 0.6,
+        vy: 0,
+        life: 0,
+        maxLife: 300 + Math.random()*200,
+        color: colors[(Math.random()*colors.length)|0],
+        phase: Math.random()*Math.PI*2,
+        amp: 20 + Math.random()*40,
+      });
+    };
+    const tick = () => {
+      ctx.clearRect(0,0,W,H);
+      if (active && particles.length < 80) { if (Math.random()<0.6) spawn(); }
+      for (let i=particles.length-1; i>=0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.life++;
+        const y = p.y + Math.sin((p.life*0.02)+p.phase) * (p.amp*0.3);
+        const alpha = Math.max(0, Math.min(1, Math.sin((p.life/p.maxLife)*Math.PI)));
+        // glow
+        const g = ctx.createRadialGradient(p.x, y, 0, p.x, y, p.r*6);
+        g.addColorStop(0, p.color + 'CC');
+        g.addColorStop(0.4, p.color + '40');
+        g.addColorStop(1, 'transparent');
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, y, p.r*6, 0, Math.PI*2); ctx.fill();
+        // core
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = alpha * .9;
+        ctx.beginPath(); ctx.arc(p.x, y, p.r, 0, Math.PI*2); ctx.fill();
+        if (p.x > W + 20 || p.life > p.maxLife) particles.splice(i,1);
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    };
+    resize();
+    addEventListener('resize', resize);
+    tick();
+
+    ScrollTrigger.create({
+      trigger: '#economy', start: 'top 80%', end: 'bottom 20%',
+      onToggle: (self) => { active = self.isActive; },
+    });
+  }
+
+  /* ─────── Revenue bars already handled above ─────── */
+
+  /* ─────── Refresh on fonts loaded ─────── */
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+
 </body>
 </html>
