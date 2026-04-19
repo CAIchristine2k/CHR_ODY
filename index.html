@@ -425,20 +425,41 @@
         <a href="#roadmap" class="hover:text-white transition" data-i18n="nav.roadmap">Parcours</a>
       </div>
 
-      <!-- Language switcher -->
-      <div class="relative" id="lang-switcher">
-        <button id="lang-btn" type="button"
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-widest text-white/70 hover:text-white border border-white/10 hover:border-white/25 transition">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>
-          <span id="lang-current">FR</span>
-        </button>
-        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 min-w-[120px] rounded-xl glass overflow-hidden text-xs">
-          <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="fr">Français</button>
-          <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="en">English</button>
-          <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="zh">简体中文</button>
+      <div class="flex items-center gap-2">
+        <!-- Language switcher -->
+        <div class="relative" id="lang-switcher">
+          <button id="lang-btn" type="button"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase tracking-widest text-white/70 hover:text-white border border-white/10 hover:border-white/25 transition">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>
+            <span id="lang-current">FR</span>
+          </button>
+          <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 min-w-[120px] rounded-xl glass overflow-hidden text-xs">
+            <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="fr">Français</button>
+            <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="en">English</button>
+            <button type="button" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-white/5 transition uppercase tracking-widest text-white/70 hover:text-white" data-lang="zh">简体中文</button>
+          </div>
         </div>
+
+        <!-- Mobile hamburger -->
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false"
+                class="md:hidden flex items-center justify-center h-8 w-8 rounded-full border border-white/10 hover:border-white/25 text-white/80 hover:text-white transition">
+          <svg id="mobile-menu-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="mobile-menu-icon-close" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </nav>
+
+    <!-- Mobile menu panel -->
+    <div id="mobile-menu" class="hidden md:hidden mt-2 mx-auto">
+      <div class="glass rounded-3xl p-4 flex flex-col gap-1 text-sm text-white/80">
+        <a href="#top"     class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.hero">Accueil</a>
+        <a href="#b2b"     class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.b2b">Outils</a>
+        <a href="#b2c"     class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.b2c">L'app</a>
+        <a href="#economy" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.influence">Acquisition</a>
+        <a href="#revenue" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.revenue">Tarifs</a>
+        <a href="#roadmap" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 transition" data-i18n="nav.roadmap">Parcours</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -527,7 +548,7 @@
   </div>
 
   <!-- marquee -->
-  <div class="absolute bottom-16 inset-x-0 overflow-hidden opacity-40">
+  <div class="absolute bottom-6 md:bottom-16 inset-x-0 overflow-hidden opacity-40">
     <div class="marquee whitespace-nowrap text-white/40 font-display text-sm uppercase tracking-[0.3em]">
       <span>Plus de clients</span><span>·</span><span>Zéro commission</span><span>·</span><span>Site internet</span><span>·</span>
       <span>Réservations</span><span>·</span><span>Click &amp; Collect</span><span>·</span><span>QR Code</span><span>·</span>
@@ -555,7 +576,7 @@
         Tous vos outils,<br/>une seule <span class="text-grad">plateforme</span>.
       </h2>
       <p data-reveal class="mt-6 text-white/60 text-lg leading-relaxed" data-i18n="b2b.text">
-        Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY réunit site internet, réservations, click &amp; collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.
+        Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY Pro réunit site internet, réservations, click &amp; collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.
       </p>
     </div>
 
@@ -672,7 +693,7 @@
 
   <div class="relative z-10 mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
     <div class="b2c-copy">
-      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50" data-i18n="b2c.label">Canal d'acquisition</div>
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50" data-i18n="b2c.label">Et encore plus</div>
       <h2 data-reveal class="h-display mt-4 text-4xl sm:text-5xl md:text-6xl" data-i18n-html="b2c.title">
         L'app qui vous <span class="text-grad">amène des clients</span>.
       </h2>
@@ -748,12 +769,12 @@
           <span data-i18n="banner.live">La tendance</span>
         </div>
         <h3 data-reveal class="h-display text-2xl sm:text-3xl md:text-5xl mt-4 md:mt-5 leading-[1.1]" data-i18n-html="banner.title">
-          Vos prochains clients <span class="text-grad">sont sur ODY</span>.
+          Vos prochains clients <span class="text-grad">sont sur ODY</span>
         </h3>
         <p data-reveal class="mt-4 md:mt-5 text-white/70 text-sm sm:text-base md:text-lg max-w-md leading-relaxed space-y-3" data-i18n-html="banner.text">
           Une génération qui choisit où aller, ensemble.<br/><br/>
           Les clients découvrent de nouveaux lieux, réservent en quelques clics et partagent leurs expériences avec leur entourage.<br/><br/>
-          Chaque année un Français dépense en moyenne <span style="-webkit-text-stroke: 1.5px #A855F7; color: transparent; font-weight: 800;">6 000 €</span> en sorties, restaurants et expériences lifestyle.
+          Chaque année un Français dépense en moyenne <span class="inline-block text-3xl sm:text-4xl md:text-5xl font-black align-middle leading-none mx-1" style="color:#A855F7;">6 000 €</span> en sorties, restaurants et expériences lifestyle.
         </p>
       </div>
     </div>
@@ -848,7 +869,7 @@
             <li class="flex items-start gap-3">
               <span class="mt-2 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span>
               <div class="text-sm text-white/80 leading-relaxed" data-i18n-html="rev.saas.std">
-                <span class="font-semibold text-white">Site internet · Réservations · Click &amp; Collect · QR code</span><br/>
+                <span class="font-semibold text-white">Site internet · Réservations · Click &amp; Collect · QR code...</span><br/>
                 <span class="text-white/55">19,90 €/mois par module. Cumulables.</span>
               </div>
             </li>
@@ -863,7 +884,7 @@
             <div class="h-display text-2xl">99€<span class="text-sm text-white/50">/mois</span></div>
           </div>
           <div class="h-display text-xl mt-3" data-i18n="rev.com.title">Pack Premium</div>
-          <p class="text-xs text-white/55 leading-relaxed mt-2" data-i18n="rev.com.desc">Accès illimité à toute la plateforme ODY : site internet, réservations, click &amp; collect, QR code, fidélité, CRM + campagnes pub ciblées, caisse enregistreuse, roulette avis Google, AI chatbot, réseau d'influenceurs locaux et toutes les nouvelles fonctionnalités. Chargé de compte dédié et support prioritaire inclus.</p>
+          <p class="text-xs text-white/55 leading-relaxed mt-2" data-i18n="rev.com.desc">Accès illimité à toute la plateforme ODY : site internet, réservations, click &amp; collect, QR code, fidélité, CRM + campagnes pub ciblées, caisse enregistreuse, roulette avis Google, AI chatbot, réseau d'influenceurs locaux et toutes les nouvelles fonctionnalités.</p>
         </div>
         <div class="rev-card glass glass-hover rounded-2xl p-5" style="border-color:rgba(236,72,153,.4); box-shadow:0 0 0 1px rgba(236,72,153,.15) inset, 0 12px 40px -12px rgba(236,72,153,.35); background:linear-gradient(180deg,rgba(236,72,153,.08),rgba(236,72,153,.02));">
           <div class="flex items-center justify-between gap-3">
@@ -889,7 +910,7 @@
 </section>
 
 <!-- ───────────── 6 · ROADMAP ───────────── -->
-<section id="roadmap" class="relative py-20 md:py-28 overflow-hidden">
+<section id="roadmap" class="relative pt-6 pb-16 md:pt-28 md:pb-28 overflow-hidden">
   <img src="images/futuristic_timeline_glowing_in_Nano_Banana_2_23487.jpg"
        alt=""
        aria-hidden="true"
@@ -902,7 +923,7 @@
 
   <div class="relative z-10 mx-auto max-w-7xl px-6">
     <div class="max-w-3xl">
-      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50" data-i18n="rm.label">Votre parcours</div>
+      <div data-reveal class="text-xs uppercase tracking-[0.3em] text-white/50" data-i18n="rm.label">Les étapes</div>
     </div>
 
     <div class="mt-10 md:mt-12 relative" id="timeline">
@@ -923,18 +944,16 @@
 
         <div class="timeline-item relative pt-24 min-w-[260px] lg:min-w-0">
           <div class="timeline-dot absolute top-[42px] left-0" style="background:#EC4899; box-shadow: 0 0 0 6px rgba(236,72,153,.15), 0 0 20px rgba(236,72,153,.8);"></div>
-          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t1.label">Jour 0</div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t1.label">Étape 1</div>
           <div class="h-display text-2xl mt-2" data-i18n="rm.t1.title">Vous choisissez</div>
           <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
             <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span data-i18n="rm.t1.b1">Choix du pack (module ou Premium) et services</span></div>
-            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span data-i18n="rm.t1.b2">Zéro engagement, zéro frais de setup</span></div>
-            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span data-i18n="rm.t1.b3">Un chargé d'onboarding dédié</span></div>
           </div>
         </div>
 
         <div class="timeline-item relative pt-24 min-w-[260px] lg:min-w-0">
           <div class="timeline-dot absolute top-[42px] left-0" style="background:#EC4899; box-shadow: 0 0 0 6px rgba(236,72,153,.15), 0 0 20px rgba(236,72,153,.6);"></div>
-          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t2.label">Jour 1 — 7</div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t2.label">Étape 2</div>
           <div class="h-display text-2xl mt-2" data-i18n="rm.t2.title">On vous installe</div>
           <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
             <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-pink-400 flex-shrink-0"></span><span data-i18n="rm.t2.b1">Paramétrage de votre compte</span></div>
@@ -945,9 +964,10 @@
 
         <div class="timeline-item relative pt-24 min-w-[260px] lg:min-w-0">
           <div class="timeline-dot absolute top-[42px] left-0" style="background:#A855F7; box-shadow: 0 0 0 6px rgba(168,85,247,.15), 0 0 20px rgba(168,85,247,.6);"></div>
-          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t3.label">Dès J+7</div>
+          <div class="text-[10px] uppercase tracking-[0.3em] text-white/50" data-i18n="rm.t3.label">Étape 3</div>
           <div class="h-display text-2xl mt-2" data-i18n="rm.t3.title">Vos 1ers clients</div>
           <div class="timeline-card glass rounded-2xl p-5 mt-5 space-y-3 text-sm">
+            <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span data-i18n="rm.t3.b0">Vous pouvez utiliser les fonctionnalités</span></div>
             <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span data-i18n="rm.t3.b1">Vous apparaissez dans l'app ODY</span></div>
             <div class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-fuchsia-400 flex-shrink-0"></span><span data-i18n="rm.t3.b2">Premières réservations &amp; commandes</span></div>
           </div>
@@ -990,8 +1010,8 @@
 
 <!-- ───────────── FOOTER ───────────── -->
 <footer class="relative border-t border-white/5">
-  <div class="mx-auto max-w-7xl px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-    <div>
+  <div class="mx-auto max-w-7xl px-6 py-12 flex flex-col md:flex-row items-center md:items-center justify-between gap-8 text-center md:text-left">
+    <div class="flex flex-col items-center md:items-start">
       <img src="images/Property 1=light.png" alt="ODY" class="h-6 w-auto" />
       <p class="text-xs text-white/40 mt-3 max-w-xs" data-i18n="footer.tag">Tous vos outils commerçants + des clients en plus. Sans commission.</p>
     </div>
@@ -1348,7 +1368,7 @@
       "hero.notif3.title": "+5 commandes", "hero.notif3.sub": "Click & Collect · en cours",
       "hero.scroll": "Découvrir",
 
-      "b2c.label": "Canal d'acquisition",
+      "b2c.label": "Et encore plus",
       "b2c.title": 'L\'app qui vous <span class="text-grad">amène des clients</span>.',
       "b2c.text1": "ODY, c'est aussi une app grand public où les consommateurs trouvent les meilleurs commerces autour d'eux. Vous êtes sur ODY = vous êtes visible.",
       "b2c.text2": "Ils vous découvrent via des vidéos, les recommandations d'influenceurs locaux et des coupons géolocalisés — puis réservent ou commandent chez vous en deux clics.",
@@ -1359,8 +1379,8 @@
       "b2c.more": "Chaque jour, des clients en plus.",
 
       "banner.live": "La tendance",
-      "banner.title": 'Vos prochains clients <span class="text-grad">sont sur ODY</span>.',
-      "banner.text": "Une génération qui choisit où aller, ensemble.<br/><br/>Les clients découvrent de nouveaux lieux, réservent en quelques clics et partagent leurs expériences avec leur entourage.<br/><br/>Chaque année un Français dépense en moyenne <span style=\"-webkit-text-stroke: 1.5px #A855F7; color: transparent; font-weight: 800;\">6 000 €</span> en sorties, restaurants et expériences lifestyle.",
+      "banner.title": 'Vos prochains clients <span class="text-grad">sont sur ODY</span>',
+      "banner.text": "Une génération qui choisit où aller, ensemble.<br/><br/>Les clients découvrent de nouveaux lieux, réservent en quelques clics et partagent leurs expériences avec leur entourage.<br/><br/>Chaque année un Français dépense en moyenne <span class=\"inline-block text-3xl sm:text-4xl md:text-5xl font-black align-middle leading-none mx-1\" style=\"color:#A855F7;\">6 000 €</span> en sorties, restaurants et expériences lifestyle.",
       "banner.more": "Et bien plus encore",
       "banner.save": "Jusqu'à 50% de temps économisé en automatisant grâce à ODY",
       "banner.stat1": "Commerces locaux en France",
@@ -1370,7 +1390,7 @@
 
       "b2b.label": "Vos outils",
       "b2b.title": 'Tous vos outils,<br/>une seule <span class="text-grad">plateforme</span>.',
-      "b2b.text": "Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY réunit site internet, réservations, click & collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.",
+      "b2b.text": "Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY Pro réunit site internet, réservations, click & collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.",
       "b2b.crmCard": "clients",
       "b2b.qrCard.label": "QR · Table 7", "b2b.qrCard.text": "Nouvelle commande",
       "b2b.f1.title": "Réservations",         "b2b.f1.desc": "Remplissez votre salle. Gestion temps réel, zéro no-show.",
@@ -1421,23 +1441,24 @@
       "rev.cb2.title": "0% commission", "rev.cb2.desc": "Zéro frais caché<br/>Sans engagement",
       "rev.cb3.title": "Pack Premium · 99€", "rev.cb3.desc": "Tout inclus<br/>Le meilleur rapport valeur",
       "rev.saas.label": "À la carte", "rev.saas.title": "Module au choix",
-      "rev.saas.std": '<span class="font-semibold text-white">Site internet · Réservations · Click & Collect · QR code</span><br/><span class="text-white/55">19,90 €/mois par module. Cumulables.</span>',
+      "rev.saas.std": '<span class="font-semibold text-white">Site internet · Réservations · Click & Collect · QR code...</span><br/><span class="text-white/55">19,90 €/mois par module. Cumulables.</span>',
       "rev.saas.pre": '<span class="font-semibold text-white">Sans engagement.</span><br/><span class="text-white/55">Vous arrêtez quand vous voulez.</span>',
       "rev.com.label": "Tout inclus", "rev.com.title": "Pack Premium",
-      "rev.com.desc": "Accès illimité à toute la plateforme ODY : site internet, réservations, click & collect, QR code, fidélité, CRM + campagnes pub ciblées, caisse enregistreuse, roulette avis Google, AI chatbot, réseau d'influenceurs locaux et toutes les nouvelles fonctionnalités. Chargé de compte dédié et support prioritaire inclus.",
+      "rev.com.desc": "Accès illimité à toute la plateforme ODY : site internet, réservations, click & collect, QR code, fidélité, CRM + campagnes pub ciblées, caisse enregistreuse, roulette avis Google, AI chatbot, réseau d'influenceurs locaux et toutes les nouvelles fonctionnalités.",
       "rev.tok.label": "Garanties", "rev.tok.title": "Zéro commission sur vos ventes",
       "rev.tok.desc": "Contrairement aux plateformes type Uber Eats ou Deliveroo qui prennent jusqu'à 30% sur vos ventes, ou à TheFork, Zenchef, Lightspeed, L'Addition et autres solutions qui vous facturent des centaines d'euros chaque mois pour une seule fonctionnalité, ODY regroupe tout en un seul abonnement. Aucun frais caché. Vous gardez 100% de vos revenus.",
       "rev.tagline": 'Un seul abonnement.<br/>Des <span class="text-grad">clients en plus</span> dès le 1er mois.',
       "rev.save": "Jusqu'à 50% de temps économisé en automatisant grâce à ODY",
 
-      "rm.label": "Votre parcours",
+      "rm.label": "Les étapes",
       "rm.title": 'Vos premiers clients <span class="text-grad">en 7 jours</span>.',
       "rm.text": "De la signature à vos premiers clients ODY, vous êtes accompagné à chaque étape par un chargé de compte dédié. Zéro prise de tête, zéro compétence tech requise. On s'occupe de tout.",
-      "rm.t1.label": "Jour 0",   "rm.t1.title": "Vous choisissez",
+      "rm.t1.label": "Étape 1",   "rm.t1.title": "Vous choisissez",
       "rm.t1.b1": "Choix du pack (module ou Premium) et services", "rm.t1.b2": "Zéro engagement, zéro frais de setup", "rm.t1.b3": "Un chargé d'onboarding dédié",
-      "rm.t2.label": "Jour 1 — 7",  "rm.t2.title": "On vous installe",
+      "rm.t2.label": "Étape 2",  "rm.t2.title": "On vous installe",
       "rm.t2.b1": "Paramétrage de votre compte", "rm.t2.b2": "Site, réservations et menu en ligne...", "rm.t2.b3": "Formation simple et rapide",
-      "rm.t3.label": "Dès J+7",  "rm.t3.title": "Vos 1ers clients",
+      "rm.t3.label": "Étape 3",  "rm.t3.title": "Vos 1ers clients",
+      "rm.t3.b0": "Vous pouvez utiliser les fonctionnalités",
       "rm.t3.b1": "Vous apparaissez dans l'app ODY", "rm.t3.b2": "Premières réservations & commandes",
       "rm.t3.b3": "Premiers coupons activés", "rm.t3.b4": "Contenu influenceurs déclenché",
       "rm.t4.label": "Mois 1+", "rm.t4.title": "Vous scalez",
@@ -1480,7 +1501,7 @@
       "hero.notif3.title": "+5 orders", "hero.notif3.sub": "Click & Collect · in progress",
       "hero.scroll": "Scroll",
 
-      "b2c.label": "Acquisition channel",
+      "b2c.label": "And there's more",
       "b2c.title": 'The app that <span class="text-grad">brings you customers</span>.',
       "b2c.text1": "ODY is also a consumer app where users find the best local businesses around them. If you're on ODY, you're visible.",
       "b2c.text2": "They discover you through video content, local influencer shout-outs and geo-targeted coupons — then book or order from you in two taps.",
@@ -1491,8 +1512,8 @@
       "b2c.more": "More customers, every single day.",
 
       "banner.live": "Trending",
-      "banner.title": 'Your next customers <span class="text-grad">are on ODY</span>.',
-      "banner.text": "A generation that chooses where to go — together.<br/><br/>Customers discover new places, book in a few clicks and share their experiences with their circle.<br/><br/>Every year, a French person spends on average <span style=\"-webkit-text-stroke: 1.5px #A855F7; color: transparent; font-weight: 800;\">€6,000</span> on nights out, restaurants and lifestyle experiences.",
+      "banner.title": 'Your next customers <span class="text-grad">are on ODY</span>',
+      "banner.text": "A generation that chooses where to go — together.<br/><br/>Customers discover new places, book in a few clicks and share their experiences with their circle.<br/><br/>Every year, a French person spends on average <span class=\"inline-block text-3xl sm:text-4xl md:text-5xl font-black align-middle leading-none mx-1\" style=\"color:#A855F7;\">€6,000</span> on nights out, restaurants and lifestyle experiences.",
       "banner.more": "And much more",
       "banner.save": "Save up to 50% of your time by automating with ODY",
       "banner.stat1": "Local businesses in France",
@@ -1502,7 +1523,7 @@
 
       "b2b.label": "Your tools",
       "b2b.title": 'All your tools,<br/>one <span class="text-grad">platform</span>.',
-      "b2b.text": "Stop juggling 5 apps and 5 invoices. ODY brings together website, bookings, click & collect, QR code, loyalty, CRM, POS and much more — in a single interface that's easy to master.",
+      "b2b.text": "Stop juggling 5 apps and 5 invoices. ODY Pro brings together website, bookings, click & collect, QR code, loyalty, CRM, POS and much more — in a single interface that's easy to master.",
       "b2b.crmCard": "customers",
       "b2b.qrCard.label": "QR · Table 7", "b2b.qrCard.text": "New order",
       "b2b.f1.title": "Bookings",            "b2b.f1.desc": "Fill your room. Real-time, zero no-shows.",
@@ -1553,23 +1574,24 @@
       "rev.cb2.title": "0% commission", "rev.cb2.desc": "Zero hidden fee<br/>No lock-in",
       "rev.cb3.title": "Premium Pack · €99", "rev.cb3.desc": "Everything included<br/>Best value",
       "rev.saas.label": "À la carte", "rev.saas.title": "Pick a module",
-      "rev.saas.std": '<span class="font-semibold text-white">Website · Bookings · Click & Collect · QR code</span><br/><span class="text-white/55">€19.90/month per module. Stackable.</span>',
+      "rev.saas.std": '<span class="font-semibold text-white">Website · Bookings · Click & Collect · QR code...</span><br/><span class="text-white/55">€19.90/month per module. Stackable.</span>',
       "rev.saas.pre": '<span class="font-semibold text-white">No lock-in.</span><br/><span class="text-white/55">Stop whenever you want.</span>',
       "rev.com.label": "All included", "rev.com.title": "Premium Pack",
-      "rev.com.desc": "Unlimited access to the entire ODY platform: website, bookings, click & collect, QR code, loyalty, CRM + targeted ad campaigns, POS, Google reviews wheel, AI chatbot, local influencer network and all new features. Dedicated account manager and priority support included.",
+      "rev.com.desc": "Unlimited access to the entire ODY platform: website, bookings, click & collect, QR code, loyalty, CRM + targeted ad campaigns, POS, Google reviews wheel, AI chatbot, local influencer network and all new features.",
       "rev.tok.label": "Guarantees", "rev.tok.title": "Zero commission on your sales",
       "rev.tok.desc": "Unlike platforms like Uber Eats or Deliveroo that take up to 30% on your sales, or TheFork, Zenchef, Lightspeed and other solutions that charge you hundreds of euros every month for just one feature, ODY bundles everything into a single subscription. No hidden fees. You keep 100% of your revenue.",
       "rev.tagline": 'One subscription.<br/>More <span class="text-grad">customers</span> from month one.',
       "rev.save": "Save up to 50% of your time by automating with ODY",
 
-      "rm.label": "Your journey",
+      "rm.label": "The steps",
       "rm.title": 'Your first customers <span class="text-grad">in 7 days</span>.',
       "rm.text": "From signature to your first ODY customers, a dedicated account manager walks you through every step. Zero hassle, zero tech skills needed. We handle everything.",
-      "rm.t1.label": "Day 0",   "rm.t1.title": "You choose",
+      "rm.t1.label": "Step 1",   "rm.t1.title": "You choose",
       "rm.t1.b1": "Choose your pack (module or Premium) and services", "rm.t1.b2": "No lock-in, no setup fee", "rm.t1.b3": "A dedicated onboarding manager",
-      "rm.t2.label": "Day 1 — 7",  "rm.t2.title": "We set you up",
+      "rm.t2.label": "Step 2",  "rm.t2.title": "We set you up",
       "rm.t2.b1": "Account configuration", "rm.t2.b2": "Website, bookings and menu online...", "rm.t2.b3": "Simple, quick training",
-      "rm.t3.label": "From D+7",  "rm.t3.title": "Your first customers",
+      "rm.t3.label": "Step 3",  "rm.t3.title": "Your first customers",
+      "rm.t3.b0": "You can start using every feature",
       "rm.t3.b1": "You show up inside the ODY app", "rm.t3.b2": "First bookings & orders",
       "rm.t3.b3": "First coupons activated", "rm.t3.b4": "Influencer content kicks in",
       "rm.t4.label": "Month 1+", "rm.t4.title": "You scale",
@@ -1612,7 +1634,7 @@
       "hero.notif3.title": "+5 笔订单", "hero.notif3.sub": "线上下单 · 自取中",
       "hero.scroll": "向下滚动",
 
-      "b2c.label": "获客渠道",
+      "b2c.label": "还有更多",
       "b2c.title": '一款 App,<span class="text-grad">主动为您带来客户</span>。',
       "b2c.text1": "ODY 也是一款面向消费者的 App,用户在这里发现身边最棒的商家。在 ODY 上 = 被看见。",
       "b2c.text2": "顾客通过短视频、本地达人推荐和附近优惠券发现您 —— 只需两步就能完成预订或下单。",
@@ -1623,8 +1645,8 @@
       "b2c.more": "每天,新客户持续上门。",
 
       "banner.live": "趋势",
-      "banner.title": '您的下一批客户 <span class="text-grad">就在 ODY 上</span>。',
-      "banner.text": "新一代消费者,一起决定去哪里。<br/><br/>顾客发现新门店,几步就能完成预订,并把体验分享给身边的朋友。<br/><br/>每位法国消费者每年平均在外出、餐饮和生活方式体验上花费约 <span style=\"-webkit-text-stroke: 1.5px #A855F7; color: transparent; font-weight: 800;\">6 000 €</span>。",
+      "banner.title": '您的下一批客户 <span class="text-grad">就在 ODY 上</span>',
+      "banner.text": "新一代消费者,一起决定去哪里。<br/><br/>顾客发现新门店,几步就能完成预订,并把体验分享给身边的朋友。<br/><br/>每位法国消费者每年平均在外出、餐饮和生活方式体验上花费约 <span class=\"inline-block text-3xl sm:text-4xl md:text-5xl font-black align-middle leading-none mx-1\" style=\"color:#A855F7;\">6 000 €</span>。",
       "banner.more": "还有更多",
       "banner.save": "用 ODY 实现自动化,最高节省 50% 的时间",
       "banner.stat1": "法国本地商家数量",
@@ -1634,7 +1656,7 @@
 
       "b2b.label": "您的功能",
       "b2b.title": '所有功能,<br/>一个 <span class="text-grad">平台</span>。',
-      "b2b.text": "不用再在 5 款软件和 5 张账单之间来回切换。ODY 把官网、预订、线上下单、二维码、会员、CRM、收银系统,以及更多功能整合到一个易上手的后台里。",
+      "b2b.text": "不用再在 5 款软件和 5 张账单之间来回切换。ODY Pro 把官网、预订、线上下单、二维码、会员、CRM、收银系统,以及更多功能整合到一个易上手的后台里。",
       "b2b.crmCard": "位客户",
       "b2b.qrCard.label": "二维码 · 7 号桌", "b2b.qrCard.text": "新订单",
       "b2b.f1.title": "预订",              "b2b.f1.desc": "餐桌坐满。实时同步,杜绝爽约。",
@@ -1685,23 +1707,24 @@
       "rev.cb2.title": "0% 佣金", "rev.cb2.desc": "无隐藏费用<br/>无合约",
       "rev.cb3.title": "高级套餐 · 99€", "rev.cb3.desc": "全包<br/>最超值",
       "rev.saas.label": "单模块", "rev.saas.title": "按模块自由选择",
-      "rev.saas.std": '<span class="font-semibold text-white">官网 · 预订 · 线上下单 · 二维码</span><br/><span class="text-white/55">19.90 €/月/模块,可自由叠加。</span>',
+      "rev.saas.std": '<span class="font-semibold text-white">官网 · 预订 · 线上下单 · 二维码……</span><br/><span class="text-white/55">19.90 €/月/模块,可自由叠加。</span>',
       "rev.saas.pre": '<span class="font-semibold text-white">无合约。</span><br/><span class="text-white/55">随时停用。</span>',
       "rev.com.label": "全包", "rev.com.title": "高级套餐",
-      "rev.com.desc": "无限畅享完整 ODY 平台:官网、预订、线上下单、二维码、会员、CRM + 精准广告、收银系统、Google 评价转盘、AI 客服、本地达人网络,以及所有新功能。专属客户经理与优先客服全都包含。",
+      "rev.com.desc": "无限畅享完整 ODY 平台:官网、预订、线上下单、二维码、会员、CRM + 精准广告、收银系统、Google 评价转盘、AI 客服、本地达人网络,以及所有新功能。",
       "rev.tok.label": "保障", "rev.tok.title": "销售零佣金",
       "rev.tok.desc": "不同于 Uber Eats、Deliveroo 等平台抽取您销售额高达 30% 的佣金,也不像 TheFork、Zenchef、Lightspeed 等只提供单一功能却每月收取数百欧元的解决方案,ODY 将所有功能整合到一个订阅里。无隐藏费用。您的收入 100% 归您。",
       "rev.tagline": '一个订阅。<br/>从第一个月起,<span class="text-grad">客户源源不断</span>。',
       "rev.save": "用 ODY 实现自动化,最高节省 50% 的时间",
 
-      "rm.label": "开通流程",
+      "rm.label": "步骤",
       "rm.title": '7 天内迎来 <span class="text-grad">首批客户</span>。',
       "rm.text": "从签约到迎来首批 ODY 客户,专属客户经理全程陪伴。零烦恼,不需要任何技术能力。我们把所有事都搞定。",
-      "rm.t1.label": "第 0 天",  "rm.t1.title": "您选择",
+      "rm.t1.label": "步骤 1",  "rm.t1.title": "您选择",
       "rm.t1.b1": "选择套餐(单模块或高级)与服务", "rm.t1.b2": "无合约,无启动费", "rm.t1.b3": "专属入职顾问",
-      "rm.t2.label": "第 1 至 7 天",  "rm.t2.title": "我们帮您搭建",
+      "rm.t2.label": "步骤 2",  "rm.t2.title": "我们帮您搭建",
       "rm.t2.b1": "账户配置", "rm.t2.b2": "官网、预订与菜单上线……", "rm.t2.b3": "简单快捷的培训",
-      "rm.t3.label": "第 7 天起",  "rm.t3.title": "首批客户上门",
+      "rm.t3.label": "步骤 3",  "rm.t3.title": "首批客户上门",
+      "rm.t3.b0": "您可以使用所有功能",
       "rm.t3.b1": "您在 ODY App 中正式亮相", "rm.t3.b2": "首批预订与订单到来",
       "rm.t3.b3": "首批优惠券生效", "rm.t3.b4": "达人内容开始推广",
       "rm.t4.label": "第 1 个月起", "rm.t4.title": "您开始规模化",
@@ -1772,6 +1795,36 @@
         apply(opt.getAttribute('data-lang'));
         menu.classList.add('hidden');
       });
+    });
+  }
+
+  // Mobile hamburger toggle
+  const mBtn = document.getElementById('mobile-menu-btn');
+  const mMenu = document.getElementById('mobile-menu');
+  const iOpen = document.getElementById('mobile-menu-icon-open');
+  const iClose = document.getElementById('mobile-menu-icon-close');
+  if (mBtn && mMenu) {
+    const closeMenu = () => {
+      mMenu.classList.add('hidden');
+      mBtn.setAttribute('aria-expanded', 'false');
+      iOpen?.classList.remove('hidden');
+      iClose?.classList.add('hidden');
+    };
+    const openMenu = () => {
+      mMenu.classList.remove('hidden');
+      mBtn.setAttribute('aria-expanded', 'true');
+      iOpen?.classList.add('hidden');
+      iClose?.classList.remove('hidden');
+    };
+    mBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mMenu.classList.contains('hidden') ? openMenu() : closeMenu();
+    });
+    document.addEventListener('click', (e) => {
+      if (!mMenu.contains(e.target) && e.target !== mBtn) closeMenu();
+    });
+    mMenu.querySelectorAll('.mobile-nav-link').forEach((a) => {
+      a.addEventListener('click', closeMenu);
     });
   }
 })();
