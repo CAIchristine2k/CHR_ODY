@@ -272,10 +272,10 @@
   /* Feature card (light sand) — lisibilité renforcée */
   .feat-card {
     position: relative;
-    height: 210px;
-    border-radius: 20px;
+    height: 180px;
+    border-radius: 18px;
     overflow: hidden;
-    padding: 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -284,24 +284,24 @@
   }
   .feat-card > * { position: relative; z-index: 1; }
   .feat-card .feat-icon {
-    width: 44px; height: 44px; border-radius: 12px;
+    width: 38px; height: 38px; border-radius: 10px;
     background: rgba(31,22,17,0.08);
     display: inline-flex; align-items: center; justify-content: center;
     color: var(--coal);
     flex-shrink: 0;
   }
-  .feat-card .feat-icon svg { width: 22px; height: 22px; }
+  .feat-card .feat-icon svg { width: 18px; height: 18px; }
   .feat-card .feat-title {
     font-weight: 800; letter-spacing: -0.02em;
-    font-size: 1.25rem; line-height: 1.2; color: var(--coal);
-    margin-bottom: 6px;
+    font-size: 1.1rem; line-height: 1.2; color: var(--coal);
+    margin-bottom: 4px;
   }
   .feat-card .feat-desc {
-    font-size: 0.88rem; line-height: 1.5;
+    font-size: 0.82rem; line-height: 1.45;
     color: var(--muted);
     margin: 0;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -350,7 +350,7 @@
 </header>
 
 <!-- ─────────── HERO ─────────── -->
-<section id="top" class="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24">
+<section id="top" class="relative overflow-hidden pt-24 md:pt-28 pb-10 md:pb-16">
   <!-- Warm ambient background: léger halo orange en haut à droite -->
   <div class="pointer-events-none absolute inset-0" aria-hidden="true"
        style="background:
@@ -367,7 +367,7 @@
     </div>
 
     <!-- Big headline -->
-    <h1 class="h-display text-[clamp(2.2rem,7vw,5.5rem)]" data-reveal data-i18n-html="hero.title">
+    <h1 class="h-display text-[clamp(1.8rem,5.5vw,4.2rem)]" data-reveal data-i18n-html="hero.title">
       Davantage de clients.<br/>
       Aucune commission,<br/>
       <span style="color:var(--orange-1);">aucun frais caché.</span>
@@ -383,7 +383,7 @@
   </div>
 
   <!-- Product screenshot -->
-  <div class="relative mx-auto mt-14 md:mt-20 max-w-6xl px-5 md:px-8" data-reveal>
+  <div class="relative mx-auto mt-8 md:mt-12 max-w-6xl px-5 md:px-8" data-reveal>
     <div class="rounded-3xl overflow-hidden border border-black/5" style="box-shadow: 0 40px 100px -30px rgba(31,22,17,.35), 0 0 0 1px rgba(31,22,17,.06);">
       <img src="images/ody-home.png"
            alt="Interface ODY Pro — tableau de bord restaurant"
@@ -396,14 +396,14 @@
 
 
 <!-- ─────────── B2C · L'app qui vous amène des clients ─────────── -->
-<section id="b2c" class="relative py-20 md:py-28 bg-sand">
+<section id="b2c" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
     <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
 
       <!-- Left · copy + features -->
       <div data-reveal>
         <div class="label-eyebrow" data-i18n="b2c.label">Et encore plus</div>
-        <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="b2c.title">
+        <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="b2c.title">
           L'app qui vous <span style="color:var(--orange-1);">amène des clients</span>.
         </h2>
         <p class="mt-6 text-muted text-lg leading-relaxed max-w-xl">
@@ -464,11 +464,11 @@
 </section>
 
 <!-- ─────────── FONCTIONNALITÉS · Toutes les fonctionnalités ODY ─────────── -->
-<section class="relative py-20 md:py-28">
+<section class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="mb-12 max-w-3xl" data-reveal>
+    <div class="mb-8 max-w-3xl" data-reveal>
       <div class="label-eyebrow" data-i18n="feat.label">Vos outils</div>
-      <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="feat.title">Tous vos outils,<br/>une seule <span style="color:var(--orange-1);">plateforme</span>.</h2>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="feat.title">Tous vos outils,<br/>une seule <span style="color:var(--orange-1);">plateforme</span>.</h2>
       <p class="mt-6 text-xl md:text-2xl leading-relaxed font-medium text-coal" data-i18n="feat.lead">
         Simple et efficace, ODY est avant tout un outil au service de la rentabilité de votre établissement !
       </p>
@@ -653,12 +653,12 @@
 </section>
 
 <!-- ─────────── POS / Hardware · Votre comptoir ─────────── -->
-<section class="relative py-20 md:py-28">
+<section class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="grid md:grid-cols-2 gap-8 items-end mb-10" data-reveal>
+    <div class="grid md:grid-cols-2 gap-8 items-end mb-8" data-reveal>
       <div>
         <div class="label-eyebrow" data-i18n="pos.label">Caisse, paiements & impression</div>
-        <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="pos.title">Votre comptoir.<br/>Entièrement équipé.</h2>
+        <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="pos.title">Votre comptoir.<br/>Entièrement équipé.</h2>
       </div>
       <p class="text-muted leading-relaxed">
         Complétez l'installation de votre restaurant avec notre système de caisse, nos terminaux de paiement et nos imprimantes SUNMI.
@@ -728,18 +728,18 @@
 </section>
 
 <!-- ─────────── REVENUE · Tarifs ─────────── -->
-<section id="revenue" class="relative py-20 md:py-28 bg-sand">
+<section id="revenue" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
+    <div class="text-center max-w-2xl mx-auto mb-8" data-reveal>
       <div class="label-eyebrow" data-i18n="rev.label">Tarifs</div>
-      <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="rev.title">Un prix. <span style="color:var(--orange-1);">Toute votre activité.</span></h2>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="rev.title">Un prix. <span style="color:var(--orange-1);">Toute votre activité.</span></h2>
       <p class="text-muted mt-4 leading-relaxed">
         Réservations, commandes, fidélité, CRM, site, paiements, IA. Une seule plateforme — un seul tarif. Pas de surprise, pas d'options cachées.
       </p>
     </div>
 
     <!-- 2 main cards -->
-    <div class="grid md:grid-cols-2 gap-5 mb-12" data-reveal>
+    <div class="grid md:grid-cols-2 gap-5 mb-8" data-reveal>
       <div class="card-light p-8 flex flex-col">
         <div class="label-eyebrow">À la carte</div>
         <div class="h-display text-3xl mt-2">Modulaire</div>
@@ -946,11 +946,11 @@
 </section>
 
 <!-- ─────────── SITES INTERNET ─────────── -->
-<section id="sites" class="relative py-20 md:py-28">
+<section id="sites" class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
+    <div class="text-center max-w-2xl mx-auto mb-8" data-reveal>
       <div class="label-eyebrow" data-i18n="sites.label">Sites internet</div>
-      <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="sites.title">Un site fait <span style="color:var(--orange-1);">pour vendre.</span></h2>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="sites.title">Un site fait <span style="color:var(--orange-1);">pour vendre.</span></h2>
       <p class="text-muted mt-4 leading-relaxed">
         Site internet, réservations, Click & Collect, menu digital et SEO local : les sites ODY transforment vos visiteurs en clients fidèles.
       </p>
@@ -1004,11 +1004,11 @@
 </section>
 
 <!-- ─────────── ROADMAP ─────────── -->
-<section id="roadmap" class="relative py-20 md:py-28 bg-sand">
+<section id="roadmap" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="max-w-2xl mb-12" data-reveal>
+    <div class="max-w-2xl mb-8" data-reveal>
       <div class="label-eyebrow" data-i18n="rm.label">Le parcours</div>
-      <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="rm.title">Trois étapes.<br/>Un lancement fluide.</h2>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="rm.title">Trois étapes.<br/>Un lancement fluide.</h2>
     </div>
 
     <div class="relative" data-reveal>
@@ -1063,11 +1063,11 @@
 </section>
 
 <!-- ─────────── SECTION B2B — Vos outils. Vos règles. ─────────── -->
-<section id="b2b" class="relative py-20 md:py-28 bg-sand">
+<section id="b2b" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
     <div class="text-center max-w-3xl mx-auto mb-14" data-reveal>
       <div class="label-eyebrow" data-i18n="b2b.label">Votre business, à vos conditions</div>
-      <h2 class="h-display text-4xl md:text-6xl mt-3" data-i18n-html="b2b.title">Vos outils. <span style="color:var(--orange-1);">Vos règles.</span></h2>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="b2b.title">Vos outils. <span style="color:var(--orange-1);">Vos règles.</span></h2>
       <p class="mt-6 text-muted leading-relaxed max-w-xl mx-auto">
         Simple, efficace, pensé pour la rentabilité de votre établissement. ODY réunit tout ce dont vous avez besoin — sans commission cachée.
       </p>
@@ -1126,10 +1126,10 @@
 </section>
 
 <!-- ─────────── ENDING · Prêt à démarrer (fin de page) ─────────── -->
-<section id="ending" class="relative py-20 md:py-28">
+<section id="ending" class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8 text-center" data-reveal>
     <div class="label-eyebrow" style="color:var(--orange-1);" data-i18n="end.label">Prêt à commencer ?</div>
-    <h2 class="h-display text-4xl md:text-6xl mt-4" data-i18n-html="end.title">
+    <h2 class="h-display text-3xl md:text-5xl mt-4" data-i18n-html="end.title">
       Rejoignez ODY.<br/>
       Boostez votre <span style="color:var(--orange-1);">commerce.</span>
     </h2>
