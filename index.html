@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>ODY — Votre commerce. Tout connecté.</title>
-<meta name="description" content="ODY : tous les outils de votre commerce dans un seul abonnement. Site, réservations, click & collect, QR code, fidélité." />
+<title>ODY — Proposition de partenariat · Union CHR Paris Île-de-France</title>
+<meta name="description" content="ODY : proposition de partenariat pour accompagner la transition numérique des professionnels du CHR." />
 <meta name="theme-color" content="#FDFBF7" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -316,6 +316,90 @@
 
   /* Footer */
   footer.site-footer { background: var(--cream); color: var(--coal); border-top: 1px solid var(--line); }
+
+  /* ─────────── PRINT · PDF A4 — full-bleed brochure ─────────── */
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    header.site-nav, footer.site-footer { display: none !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+    a { color: inherit !important; text-decoration: none !important; }
+    .btn, button { display: none !important; }
+
+    /* Each main section = one A4 page (210mm × 297mm) */
+    section {
+      width: 210mm !important;
+      min-height: 297mm !important;
+      max-height: 297mm !important;
+      margin: 0 !important;
+      padding: 16mm 14mm !important;
+      box-sizing: border-box !important;
+      page-break-before: always !important;
+      break-before: page !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      overflow: hidden !important;
+      position: relative !important;
+    }
+    section:first-of-type { page-break-before: auto !important; break-before: auto !important; }
+
+    /* Keep sand/cream full-bleed */
+    section.bg-sand { background: var(--sand) !important; }
+    #top { background: var(--cream) !important; }
+
+    /* Fit content container */
+    section > div.mx-auto { max-width: 100% !important; padding: 0 !important; }
+
+    /* Headlines — reduce to fit A4 */
+    .h-display { line-height: 1.1 !important; }
+    h1.h-display { font-size: 32pt !important; }
+    h2.h-display { font-size: 24pt !important; }
+    h3.h-display { font-size: 18pt !important; }
+    .text-3xl, .text-4xl, .text-5xl { font-size: 24pt !important; }
+    .text-xl, .text-2xl { font-size: 14pt !important; }
+
+    /* Hero image — reduce */
+    #top img { max-height: 110mm !important; width: auto !important; margin: 0 auto !important; }
+
+    /* About section — image hide to save space if any */
+    #about .grid { gap: 10mm !important; }
+    #about img { max-height: 90mm !important; }
+
+    /* Platform feature cards — compact grid */
+    #platform .feat-card { height: auto !important; min-height: 0 !important; padding: 10px !important; break-inside: avoid !important; }
+    #platform .feat-card .feat-title { font-size: 11pt !important; margin-bottom: 2px !important; }
+    #platform .feat-card .feat-desc { font-size: 8.5pt !important; -webkit-line-clamp: unset !important; line-height: 1.35 !important; }
+    #platform .feat-card .feat-icon { width: 28px !important; height: 28px !important; margin-bottom: 4px !important; }
+    #platform .feat-card .feat-icon svg { width: 14px !important; height: 14px !important; }
+    #platform .grid { gap: 6px !important; }
+    #platform .mt-10, #platform .md\\:mt-14 { margin-top: 10mm !important; }
+    #platform img { max-height: 55mm !important; margin: 0 auto !important; }
+
+    /* Advantages cards */
+    #advantages .grid { gap: 8px !important; }
+    #advantages .card-light, #advantages .card-dark { padding: 14px !important; }
+    #advantages .h-display { font-size: 13pt !important; }
+    #advantages p { font-size: 9.5pt !important; }
+
+    /* Partnership cards */
+    #partnership .grid { gap: 10px !important; }
+    #partnership .card-light, #partnership .card-dark { padding: 16px !important; }
+    #partnership img { max-height: 75mm !important; margin: 10mm auto 0 !important; }
+
+    /* Ending contact card */
+    #ending .h-display { font-size: 22pt !important; }
+    #ending .mt-10 { margin-top: 12mm !important; }
+
+    /* Typography overall */
+    body { font-size: 10pt !important; }
+    p, li { font-size: 10pt !important; line-height: 1.5 !important; }
+
+    /* Hide decorative overlays */
+    .hero-curve, [aria-hidden="true"] { display: none !important; }
+  }
 </style>
 </head>
 
@@ -328,23 +412,13 @@
       <img src="images/Property 1=light.png" alt="ODY" class="h-6 md:h-7 w-auto" style="filter: brightness(0);" />
     </a>
     <nav class="hidden md:flex items-center gap-8 text-sm">
-      <a href="#b2b" class="nav-link" data-i18n="nav.platform">Plateforme</a>
-      <a href="#b2c" class="nav-link" data-i18n="nav.solutions">Solutions</a>
-      <a href="#revenue" class="nav-link" data-i18n="nav.pricing">Tarifs</a>
-      <a href="#roadmap" class="nav-link" data-i18n="nav.journey">Parcours</a>
+      <a href="#about" class="nav-link" data-i18n="nav.about">ODY</a>
+      <a href="#platform" class="nav-link" data-i18n="nav.platform">Plateforme</a>
+      <a href="#advantages" class="nav-link" data-i18n="nav.advantages">Avantages</a>
+      <a href="#partnership" class="nav-link" data-i18n="nav.partnership">Partenariat</a>
     </nav>
-    <div class="relative">
-      <button id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-coal border transition hover:border-coal"
-              style="border-color:var(--line);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>
-        <span id="lang-current">FR</span>
-      </button>
-      <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 min-w-[130px] rounded-xl overflow-hidden text-sm"
-           style="background:#fff; border:1px solid var(--line); box-shadow: 0 20px 40px -20px rgba(31,22,17,.15);">
-        <button type="button" data-lang="fr" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-sand transition text-coal">Français</button>
-        <button type="button" data-lang="zh" class="lang-opt block w-full text-left px-4 py-2.5 hover:bg-sand transition text-coal">简体中文</button>
-      </div>
+    <div class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold text-muted" style="border:1px solid var(--line);">
+      <span>Union CHR · Paris Île-de-France</span>
     </div>
   </div>
 </header>
@@ -363,22 +437,26 @@
   <div class="relative mx-auto max-w-6xl px-5 md:px-8 text-center">
     <!-- Badge -->
     <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm md:text-base font-semibold mb-6" style="background:rgba(255,90,31,.08); color:var(--orange-1); border:1px solid rgba(255,90,31,.25);" data-reveal data-i18n="hero.badge">
-      Une solution conçue par des restaurateurs pour des restaurateurs
+      ODY · Proposition de partenariat
     </div>
 
     <!-- Big headline -->
     <h1 class="h-display text-[clamp(1.8rem,5.5vw,4.2rem)]" data-reveal data-i18n-html="hero.title">
-      Davantage de clients.<br/>
-      Aucune commission,<br/>
-      <span style="color:var(--orange-1);">aucun frais caché.</span>
+      Accompagner la transition<br/>
+      numérique des professionnels<br/>
+      <span style="color:var(--orange-1);">du CHR.</span>
     </h1>
 
     <!-- Orange underline -->
     <span class="accent-line" data-reveal></span>
 
     <p class="mx-auto mt-4 max-w-2xl text-muted text-base md:text-lg leading-relaxed" data-reveal data-i18n="hero.sub">
-      Un seul outil pour votre commerce : site, réservations, click &amp; collect, QR code et fidélité... Et une app grand public qui vous amène des clients. Sans commission, sans engagement.
+      Une solution conçue par des commerçants pour des commerçants.
     </p>
+
+    <div class="mx-auto mt-6 max-w-xl flex flex-col items-center gap-1 text-sm text-muted" data-reveal>
+      <div class="font-semibold text-coal" data-i18n="hero.to">À l'attention de l'Union CHR Paris Île-de-France</div>
+    </div>
 
   </div>
 
@@ -395,56 +473,56 @@
 </section>
 
 
-<!-- ─────────── B2C · L'app qui vous amène des clients ─────────── -->
-<section id="b2c" class="relative py-12 md:py-16 bg-sand">
+<!-- ─────────── ABOUT · Une startup française au service du CHR ─────────── -->
+<section id="about" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
     <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
 
       <!-- Left · copy + features -->
       <div data-reveal>
-        <div class="label-eyebrow" data-i18n="b2c.label">Et encore plus</div>
+        <div class="label-eyebrow" data-i18n="b2c.label">Notre démarche</div>
         <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="b2c.title">
-          L'app qui vous <span style="color:var(--orange-1);">amène des clients</span>.
+          Une startup française au service des <span style="color:var(--orange-1);">professionnels du CHR</span>.
         </h2>
         <p class="mt-6 text-muted text-lg leading-relaxed max-w-xl" data-i18n="b2c.p1">
-          ODY, c'est aussi une app grand public où les consommateurs trouvent les meilleurs commerces autour d'eux. Vous êtes sur ODY = vous êtes visible.
+          ODY est née d'une volonté de rendre les outils numériques plus accessibles aux restaurateurs, cafés, bars et commerçants indépendants.
         </p>
         <p class="mt-4 text-muted leading-relaxed max-w-xl" data-i18n="b2c.p2">
-          Ils vous découvrent via des vidéos, les recommandations d'influenceurs locaux et des coupons géolocalisés — puis réservent ou commandent chez vous en deux clics.
+          Notre mission est de leur permettre de gagner du temps, de réduire leurs coûts, de développer leur clientèle et de conserver leur indépendance numérique.
         </p>
 
         <div class="mt-8 grid grid-cols-2 gap-4 max-w-lg">
           <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid var(--line);">
             <div class="h-10 w-10 rounded-xl mb-3 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
-            <div class="font-semibold" data-i18n="b2c.c1t">Visibilité vidéo</div>
-            <div class="text-sm text-muted mt-1" data-i18n="b2c.c1d">Vos plats, vos produits, en vidéos qui donnent envie.</div>
+            <div class="font-semibold" data-i18n="b2c.c1t">Proximité avec les commerçants</div>
+            <div class="text-sm text-muted mt-1" data-i18n="b2c.c1d">Une équipe à l'écoute du terrain et des réalités de la profession.</div>
           </div>
           <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid var(--line);">
             <div class="h-10 w-10 rounded-xl mb-3 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
             </div>
-            <div class="font-semibold" data-i18n="b2c.c2t">Réservations & commandes</div>
-            <div class="text-sm text-muted mt-1" data-i18n="b2c.c2d">Des tables qui se remplissent toutes seules.</div>
+            <div class="font-semibold" data-i18n="b2c.c2t">Centralisation des outils</div>
+            <div class="text-sm text-muted mt-1" data-i18n="b2c.c2d">Une seule plateforme pour les besoins numériques du quotidien.</div>
           </div>
           <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid var(--line);">
             <div class="h-10 w-10 rounded-xl mb-3 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
-            <div class="font-semibold" data-i18n="b2c.c3t">Coupons ciblés</div>
-            <div class="text-sm text-muted mt-1" data-i18n="b2c.c3d">Du trafic en boutique, quand vous en avez besoin.</div>
+            <div class="font-semibold" data-i18n="b2c.c3t">Maîtrise des coûts</div>
+            <div class="text-sm text-muted mt-1" data-i18n="b2c.c3d">Des solutions pensées pour alléger les charges des établissements.</div>
           </div>
           <div class="p-5 rounded-2xl" style="background:#fff;border:1px solid var(--line);">
             <div class="h-10 w-10 rounded-xl mb-3 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
             </div>
-            <div class="font-semibold" data-i18n="b2c.c4t">Fidélité intégrée</div>
-            <div class="text-sm text-muted mt-1" data-i18n="b2c.c4d">Vos clients reviennent, sans effort de votre part.</div>
+            <div class="font-semibold" data-i18n="b2c.c4t">Accompagnement humain</div>
+            <div class="text-sm text-muted mt-1" data-i18n="b2c.c4d">Une prise en main guidée, de l'installation au suivi.</div>
           </div>
         </div>
 
-        <div class="mt-8 label-eyebrow" style="color:var(--orange-1);" data-i18n="b2c.cta">Chaque jour, des clients en plus.</div>
+        <div class="mt-8 label-eyebrow" style="color:var(--orange-1);" data-i18n="b2c.cta">Startup française · Station F</div>
       </div>
 
       <!-- Right · B2C app screenshot -->
@@ -463,17 +541,17 @@
   </div>
 </section>
 
-<!-- ─────────── FONCTIONNALITÉS · Toutes les fonctionnalités ODY ─────────── -->
-<section class="relative py-12 md:py-16">
+<!-- ─────────── PLATEFORME · Les solutions numériques au service du CHR ─────────── -->
+<section id="platform" class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
     <div class="mb-8 max-w-3xl" data-reveal>
-      <div class="label-eyebrow" data-i18n="feat.label">Vos outils</div>
-      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="feat.title">Tous vos outils,<br/>une seule <span style="color:var(--orange-1);">plateforme</span>.</h2>
+      <div class="label-eyebrow" data-i18n="feat.label">La plateforme</div>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="feat.title">Une plateforme complète pour simplifier le quotidien des <span style="color:var(--orange-1);">établissements</span>.</h2>
       <p class="mt-6 text-xl md:text-2xl leading-relaxed font-medium text-coal" data-i18n="feat.lead">
-        Simple et efficace, ODY est avant tout un outil au service de la rentabilité de votre établissement !
+        ODY regroupe en un seul outil les fonctionnalités essentielles.
       </p>
       <p class="mt-4 text-muted leading-relaxed" data-i18n="feat.sub">
-        Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY Pro réunit site internet, réservations, click &amp; collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.
+        Site internet, réservations, click &amp; collect, commande par QR code, fidélité, CRM et bien d'autres modules sont réunis au sein d'une interface unique, pensée pour être simple à prendre en main et compatible avec les usages de la profession.
       </p>
     </div>
 
@@ -486,7 +564,7 @@
         </div>
         <div>
           <div class="feat-title" data-i18n="feat.c1t">Réservation en ligne.</div>
-          <div class="feat-desc" data-i18n="feat.c1d">Gestion des réservations en temps réel, zéro no-show. Vous remplissez votre salle sans effort.</div>
+          <div class="feat-desc" data-i18n="feat.c1d">Gestion des réservations en temps réel et réduction des absences grâce aux rappels et à l'empreinte bancaire.</div>
         </div>
       </div>
 
@@ -497,7 +575,7 @@
         </div>
         <div>
           <div class="feat-title" data-i18n="feat.c2t">Click & Collect.</div>
-          <div class="feat-desc" data-i18n="feat.c2d">Commandes à emporter, gestion des créneaux. Encaissez en ligne, zéro commission.</div>
+          <div class="feat-desc" data-i18n="feat.c2d">Commandes à emporter et gestion des créneaux, sans commission ODY sur les commandes directes.</div>
         </div>
       </div>
 
@@ -508,18 +586,18 @@
         </div>
         <div>
           <div class="feat-title" data-i18n="feat.c3t">Commande par QR code à table.</div>
-          <div class="feat-desc" data-i18n="feat.c3d">Menu digital, paiement mobile et commande à table. Le client commande seul, vous gagnez du temps.</div>
+          <div class="feat-desc" data-i18n="feat.c3d">Menu digital, paiement mobile et commande à table pour fluidifier le service.</div>
         </div>
       </div>
 
-      <!-- 4 · Commande sur place & télécommande — opérations quotidiennes -->
+      <!-- 4 · TPE — paiement en salle, en ligne et à table -->
       <div class="feat-card">
         <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><circle cx="12" cy="6" r="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c4t">Commande sur place.</div>
-          <div class="feat-desc" data-i18n="feat.c4d">Prise de commande en salle depuis tablette ou smartphone. Le service à table, simplifié.</div>
+          <div class="feat-title" data-i18n="feat.c4t">Terminal de paiement (TPE).</div>
+          <div class="feat-desc" data-i18n="feat.c4d">Solution de paiement adaptée aux encaissements en salle, au comptoir, en ligne et à table.</div>
         </div>
       </div>
 
@@ -529,19 +607,19 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c5t">Logiciel de caisse NF525.</div>
-          <div class="feat-desc" data-i18n="feat.c5d">Caisse certifiée NF525. Encaissez sereinement, conformité garantie. 39,90 €/mois à la carte · 20 €/mois en Premium.</div>
+          <div class="feat-title" data-i18n="feat.c5t">Logiciel de caisse.</div>
+          <div class="feat-desc" data-i18n="feat.c5d">Solution d'encaissement conçue pour répondre aux obligations de conformité des établissements du CHR.</div>
         </div>
       </div>
 
-      <!-- 6 · TPE — paiement carte -->
+      <!-- 6 · Commande sur place & télécommande — opérations quotidiennes -->
       <div class="feat-card">
         <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><circle cx="12" cy="6" r="1"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c6t">Terminal de paiement (TPE).</div>
-          <div class="feat-desc" data-i18n="feat.c6d">Location du terminal de paiement à 33 € HT/mois, encaissez en salle et au comptoir avec vos clients.</div>
+          <div class="feat-title" data-i18n="feat.c6t">Commande sur place.</div>
+          <div class="feat-desc" data-i18n="feat.c6d">Prise de commande en salle depuis tablette ou smartphone, pour un service plus fluide.</div>
         </div>
       </div>
 
@@ -552,7 +630,7 @@
         </div>
         <div>
           <div class="feat-title" data-i18n="feat.c7t">Carte de fidélité digitale.</div>
-          <div class="feat-desc" data-i18n="feat.c7d">Programme de fidélité digital, simple et mesurable. Vos clients reviennent 3× plus souvent.</div>
+          <div class="feat-desc" data-i18n="feat.c7d">Programme de fidélité simple à mettre en place, pour favoriser la fidélisation des clients.</div>
         </div>
       </div>
 
@@ -573,8 +651,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c9t">Gestion des avis Google.</div>
-          <div class="feat-desc" data-i18n="feat.c9d">Collectez, suivez et répondez à vos avis Google depuis ODY. Plus d'étoiles, plus de visibilité locale.</div>
+          <div class="feat-title" data-i18n="feat.c9t">Gestion des avis en ligne.</div>
+          <div class="feat-desc" data-i18n="feat.c9d">Encourager la collecte d'avis clients authentiques et centraliser les réponses depuis la plateforme.</div>
         </div>
       </div>
 
@@ -584,8 +662,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20"/><path d="M8 21h8M12 18v3"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c10t">Site internet Basique.</div>
-          <div class="feat-desc" data-i18n="feat.c10d">Site one-page — menu, contact, SEO local. Optimisation mobile et images pro incluses. Paiement unique.</div>
+          <div class="feat-title" data-i18n="feat.c10t">Site internet.</div>
+          <div class="feat-desc" data-i18n="feat.c10d">Site vitrine optimisé pour le référencement local, pour renforcer la visibilité des établissements.</div>
         </div>
       </div>
 
@@ -595,8 +673,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v4l3 2"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c11t">Amélioration SEO & visibilité site.</div>
-          <div class="feat-desc" data-i18n="feat.c11d">Référencement local optimisé, mots-clés ciblés et fiche Google enrichie. Votre restaurant remonte dans les recherches.</div>
+          <div class="feat-title" data-i18n="feat.c11t">Référencement & visibilité.</div>
+          <div class="feat-desc" data-i18n="feat.c11d">Optimisation du référencement local et enrichissement des fiches en ligne pour mieux se faire trouver.</div>
         </div>
       </div>
 
@@ -606,8 +684,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c12t">Jeux concours / Tirages au sort.</div>
-          <div class="feat-desc" data-i18n="feat.c12d">Booster les avis 5 étoiles avec un jeu ludique. Animez votre communauté et attirez de nouveaux clients.</div>
+          <div class="feat-title" data-i18n="feat.c12t">Offres & coupons.</div>
+          <div class="feat-desc" data-i18n="feat.c12d">Diffusion d'offres promotionnelles et de coupons ciblés pour animer la clientèle et attirer de nouveaux visiteurs.</div>
         </div>
       </div>
 
@@ -617,8 +695,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="4" width="3" height="14"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c13t">Statistiques & Analytics.</div>
-          <div class="feat-desc" data-i18n="feat.c13d">CA, commandes, panier moyen, heures de pointe, top plats. Décisions basées sur des données en temps réel.</div>
+          <div class="feat-title" data-i18n="feat.c13t">Statistiques & analyses.</div>
+          <div class="feat-desc" data-i18n="feat.c13d">Tableaux de bord sur le chiffre d'affaires, les commandes et les heures de pointe, pour piloter l'activité.</div>
         </div>
       </div>
 
@@ -628,8 +706,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c14t">Chatbot IA.</div>
-          <div class="feat-desc" data-i18n="feat.c14d">Assistant 24/7 — aide sur le menu, mise en place sur devis. Répond à vos clients même quand vous dormez.</div>
+          <div class="feat-title" data-i18n="feat.c14t">Assistant téléphonique.</div>
+          <div class="feat-desc" data-i18n="feat.c14d">Un assistant disponible en continu pour répondre aux appels et renseigner les clients sur l'offre d'un établissement.</div>
         </div>
       </div>
 
@@ -639,511 +717,161 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/><path d="M9 3.5a9 9 0 0 1 11.5 5"/></svg>
         </div>
         <div>
-          <div class="feat-title" data-i18n="feat.c15t">Et bien plus à venir.</div>
-          <div class="feat-desc" data-i18n="feat.c15d">On développe en continu de nouvelles fonctionnalités avec vous. Anti-gaspi, coupons ciblés, marketing SMS, visibilité vidéo…</div>
+          <div class="feat-title" data-i18n="feat.c15t">Et bien plus encore.</div>
+          <div class="feat-desc" data-i18n="feat.c15d">De nouvelles fonctionnalités sont développées en continu : anti-gaspillage, coupons ciblés, marketing SMS, visibilité vidéo…</div>
         </div>
       </div>
 
     </div>
 
     <div class="mt-10 text-center">
-      <div class="label-eyebrow" style="color:var(--orange-1);" data-i18n="feat.cta">Tout ça, dans une seule app.</div>
+      <div class="label-eyebrow" style="color:var(--orange-1);" data-i18n="feat.cta">Des outils réunis sur une seule plateforme.</div>
+    </div>
+
+    <div class="mt-10 md:mt-14" data-reveal>
+      <div class="rounded-3xl overflow-hidden border border-black/5" style="box-shadow: 0 30px 80px -30px rgba(31,22,17,.25), 0 0 0 1px rgba(31,22,17,.06);">
+        <img src="images/plateforme-grid.png"
+             alt="Aperçu des fonctionnalités de la plateforme ODY"
+             class="block w-full h-auto"
+             loading="lazy" decoding="async" />
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ─────────── POS / Hardware · Votre comptoir ─────────── -->
-<section class="relative py-12 md:py-16">
+<!-- ─────────── POS section removed · gardé en mention dans les fonctionnalités comme solutions complémentaires ─────────── -->
+
+<!-- ─────────── AVANTAGES · Des avantages dédiés aux adhérents ─────────── -->
+<section id="advantages" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="grid md:grid-cols-2 gap-8 items-end mb-8" data-reveal>
-      <div>
-        <div class="label-eyebrow" data-i18n="pos.label">Caisse, paiements & impression</div>
-        <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="pos.title">Votre comptoir.<br/>Entièrement équipé.</h2>
-      </div>
-      <p class="text-muted leading-relaxed" data-i18n="pos.sub">
-        Complétez l'installation de votre restaurant avec notre système de caisse, nos terminaux de paiement et nos imprimantes SUNMI.
+    <div class="text-center max-w-3xl mx-auto mb-10" data-reveal>
+      <div class="label-eyebrow" data-i18n="adv.label">Pour les adhérents</div>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="adv.title">Des avantages dédiés aux <span style="color:var(--orange-1);">adhérents de l'Union CHR</span>.</h2>
+      <p class="text-muted mt-4 leading-relaxed" data-i18n="adv.sub">
+        Dans le cadre d'un partenariat, nous souhaitons construire avec vous une offre adaptée aux besoins de vos adhérents.
       </p>
     </div>
 
-    <div class="card-sand p-6 md:p-10" data-reveal>
-      <div class="grid md:grid-cols-3 gap-5 items-stretch">
-        <!-- Caisse -->
-        <div class="rounded-2xl overflow-hidden flex flex-col min-h-[280px]" style="background:#fff;">
-          <div class="flex-1 flex items-center justify-center p-5 md:p-6">
-            <img src="images/caisse.png"
-                 alt="Logiciel de caisse ODY sur iPad"
-                 class="max-h-[180px] md:max-h-[200px] w-auto object-contain"
-                 loading="lazy" decoding="async" />
-          </div>
-          <div class="px-5 pb-4 pt-2 text-center border-t" style="border-color:var(--line);">
-            <div class="text-[11px] uppercase tracking-[0.22em] font-bold text-coal mt-3" data-i18n="pos.i1t">Caisse NF525</div>
-            <div class="text-xs text-muted mt-1" data-i18n="pos.i1d">Encaissement certifié conforme</div>
-          </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal>
+      <div class="card-light p-7 flex flex-col">
+        <div class="h-10 w-10 rounded-xl mb-4 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         </div>
+        <div class="h-display text-xl" data-i18n="adv.c1t">Accès gratuit à certaines fonctionnalités</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="adv.c1d">Faciliter les premiers pas dans la digitalisation.</p>
+      </div>
 
-        <!-- TPE en action -->
-        <div class="rounded-2xl overflow-hidden relative min-h-[280px]">
-          <img src="images/tpe-payment.jpg"
-               alt="Paiement sans contact avec smartphone sur TPE"
-               class="absolute inset-0 w-full h-full object-cover"
-               loading="lazy" decoding="async" />
-          <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.85) 100%);"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
-            <div class="text-[11px] uppercase tracking-[0.22em] font-bold opacity-90 mb-1" data-i18n="pos.i2t">Paiement en salle</div>
-            <div class="h-display text-lg leading-tight" style="color:#fff;" data-i18n="pos.i2d">Sans contact, en un tap.</div>
-          </div>
+      <div class="card-light p-7 flex flex-col">
+        <div class="h-10 w-10 rounded-xl mb-4 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
         </div>
+        <div class="h-display text-xl" data-i18n="adv.c2t">Conditions tarifaires préférentielles</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="adv.c2d">Réduire le coût des équipements et des outils numériques.</p>
+      </div>
 
-        <!-- SUNMI hardware -->
-        <div class="rounded-2xl overflow-hidden flex flex-col min-h-[280px]" style="background:#fff;">
-          <div class="flex-1 flex items-center justify-center p-5 md:p-6">
-            <img src="images/sunmi.webp"
-                 alt="SUNMI — TPE et imprimante ticket"
-                 class="max-h-[180px] md:max-h-[200px] w-auto object-contain"
-                 loading="lazy" decoding="async" />
-          </div>
-          <div class="px-5 pb-4 pt-2 text-center border-t" style="border-color:var(--line);">
-            <div class="text-[11px] uppercase tracking-[0.22em] font-bold text-coal mt-3" data-i18n="pos.i3t">SUNMI</div>
-            <div class="text-xs text-muted mt-1" data-i18n="pos.i3d">TPE & impression ticket</div>
-          </div>
+      <div class="card-light p-7 flex flex-col">
+        <div class="h-10 w-10 rounded-xl mb-4 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
+        <div class="h-display text-xl" data-i18n="adv.c3t">Période d'essai accompagnée</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="adv.c3d">Permettre aux établissements de découvrir ODY avant de s'engager.</p>
       </div>
-    </div>
 
-    <div class="mt-10 grid md:grid-cols-3 gap-8">
-      <div>
-        <div class="h-display text-xl" data-i18n="pos.f1t">Logiciel de caisse</div>
-        <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="pos.f1d">Un point de vente pour votre comptoir et les équipes qui font tourner le service. Certifié NF525.</p>
+      <div class="card-light p-7 flex flex-col">
+        <div class="h-10 w-10 rounded-xl mb-4 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="h-display text-xl" data-i18n="adv.c4t">Accompagnement personnalisé</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="adv.c4d">Configuration, formation et assistance à la prise en main.</p>
       </div>
-      <div>
-        <div class="h-display text-xl" data-i18n="pos.f2t">Terminaux de paiement</div>
-        <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="pos.f2d">Encaissez en personne, exactement là où vous servez vos clients.</p>
+
+      <div class="card-light p-7 flex flex-col">
+        <div class="h-10 w-10 rounded-xl mb-4 grid place-items-center" style="background:rgba(255,90,31,.08);color:var(--orange-1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="h-display text-xl" data-i18n="adv.c5t">Valorisation des établissements</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="adv.c5d">Visibilité auprès des consommateurs via l'application ODY.</p>
       </div>
-      <div>
-        <div class="h-display text-xl" data-i18n="pos.f3t">Imprimantes SUNMI</div>
-        <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="pos.f3d">Transformez les commandes en tickets clairs, imprimés en cuisine et pour vos clients.</p>
+
+      <div class="card-dark p-7 flex flex-col justify-center">
+        <div class="label-eyebrow" style="color:rgba(255,255,255,.6);" data-i18n="adv.note.label">Note</div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,.85);" data-i18n="adv.note.text">Avantages proposés dans le cadre d'un partenariat à définir conjointement avec vous.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─────────── REVENUE · Tarifs ─────────── -->
-<section id="revenue" class="relative py-12 md:py-16 bg-sand">
+
+<!-- ─────────── PARTENARIAT · Construisons ensemble un partenariat durable ─────────── -->
+<section id="partnership" class="relative py-12 md:py-16">
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-8" data-reveal>
-      <div class="label-eyebrow" data-i18n="rev.label">Tarifs</div>
-      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="rev.title">Un prix. <span style="color:var(--orange-1);">Toute votre activité.</span></h2>
-      <p class="text-muted mt-4 leading-relaxed" data-i18n="rev.sub">
-        Réservations, commandes, fidélité, CRM, site, paiements, IA. Une seule plateforme — un seul tarif. Pas de surprise, pas d'options cachées.
-      </p>
-    </div>
-
-    <!-- 2 main cards -->
-    <div class="grid md:grid-cols-2 gap-5 mb-8" data-reveal>
-      <div class="card-light p-8 flex flex-col">
-        <div class="label-eyebrow" data-i18n="rev.card1.eyebrow">À la carte</div>
-        <div class="h-display text-3xl mt-2" data-i18n="rev.card1.title">Modulaire</div>
-        <p class="text-sm text-muted mt-3 leading-relaxed" data-i18n="rev.card1.desc">Sans engagement. Activez uniquement les modules dont vous avez besoin.</p>
-        <div class="mt-6">
-          <div class="h-display text-4xl">25 € <span class="text-base text-muted font-medium" data-i18n="rev.card1.unit">/ module / mois</span></div>
-        </div>
-        <a href="#ending" class="btn btn-dark mt-6 justify-center" data-i18n="rev.card1.cta">Démarrer à la carte</a>
-        <div class="divider my-6"></div>
-        <div class="label-eyebrow mb-3" data-i18n="rev.card1.list_label">Disponible avec chaque module</div>
-        <ul class="space-y-2.5 text-sm text-coal">
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li1">Statistiques et analytics disponibles pour chaque configuration</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li2">Choisissez vos modules payants : Click & Collect, réservations, QR code, jeux, maintenance</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li3">La fidélité est gratuite à activer</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li4">Caisse certifiée NF525 disponible selon conditions</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li5">Support par email 7/7</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="rev.card1.li6">Mises à jour et nouvelles fonctionnalités</span></li>
-        </ul>
-      </div>
-
-      <div class="card-dark p-8 flex flex-col relative">
-        <div class="absolute top-6 right-6 pill pill-orange" data-i18n="rev.card2.badge">Recommandé</div>
-        <div class="label-eyebrow" style="color:rgba(255,255,255,.65);" data-i18n="rev.card2.eyebrow">Premium</div>
-        <div class="h-display text-3xl mt-2" style="color:#fff;" data-i18n="rev.card2.title">Tout-en-un</div>
-        <p class="text-sm mt-3 leading-relaxed" style="color:rgba(255,255,255,.75);" data-i18n="rev.card2.desc">Toute la suite ODY dans une seule configuration. Le meilleur rapport qualité-prix.</p>
-        <div class="mt-6">
-          <div class="h-display text-4xl" style="color:#fff;">79 € <span class="text-base font-medium" style="color:rgba(255,255,255,.65);" data-i18n="rev.card2.unit">/ mois HT</span></div>
-          <div class="text-xs mt-2" style="color:rgba(255,255,255,.6);" data-i18n="rev.card2.engagement">Engagement 1 an · Frais de mise en place 159 € HT</div>
-        </div>
-        <a href="#ending" class="btn btn-orange mt-6 justify-center" data-i18n="rev.card2.cta">Réserver une démo</a>
-        <div class="my-6" style="height:1px;background:rgba(255,255,255,.1);"></div>
-        <div class="label-eyebrow mb-3" style="color:rgba(255,255,255,.6);" data-i18n="rev.card2.list_label">Configuration unifiée</div>
-        <ul class="space-y-2.5 text-sm" style="color:rgba(255,255,255,.85);">
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="rev.card2.li1">Tous les modules ODY — réservations, commandes, fidélité, CRM, QR code</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="rev.card2.li2">Site basique connecté à la plateforme</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="rev.card2.li3">Caisse NF525 selon conditions préférentielles</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="rev.card2.li4">Maintenance du site connectée</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="rev.card2.li5">Coût total réduit vs. modules séparés</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Comparison title -->
-    <div class="mb-6" data-reveal>
-      <div class="label-eyebrow" data-i18n="rev.cmp.eyebrow">Offres & Services</div>
-      <h3 class="h-display text-2xl md:text-3xl mt-2" data-i18n="rev.cmp.title">Comment comparer les offres ?</h3>
-    </div>
-
-    <!-- Comparison table -->
-    <div class="price-table" data-reveal>
-      <div class="price-row" style="background:#fff;padding-top:16px;padding-bottom:16px;">
-        <div class="label-eyebrow" data-i18n="rev.tbl.feat">Fonctionnalité</div>
-        <div class="cell-center">
-          <div class="label-eyebrow" data-i18n="rev.tbl.col1">À la carte</div>
-          <div class="text-xs text-muted mt-1" data-i18n="rev.tbl.col1sub">Modulaire</div>
-        </div>
-        <div class="cell-center">
-          <div class="label-eyebrow" data-i18n="rev.tbl.col2">Premium</div>
-          <div class="text-xs text-muted mt-1" data-i18n="rev.tbl.col2sub">79 €/mois HT · +159 € HT setup</div>
-        </div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r1n">Carte de fidélité digitale</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r1d">Programme simple et mesurable.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte"><span class="check-orange text-lg">✓</span></div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r2n">Statistiques & Analytics</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r2d">CA, commandes, panier moyen.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte"><span class="check-orange text-lg">✓</span></div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r3n">Menu digital</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r3d">Carte digitale accessible via QR code.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte" data-i18n="rev.tbl.free">Gratuit</div>
-        <div class="cell-center" data-label="Premium" data-i18n="rev.tbl.free">Gratuit</div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r4n">Click & Collect</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r4d">Commandes à emporter, créneaux.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r5n">Réservation en ligne</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r5d">Gestion des réservations.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r6n">Commande par QR code à table</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r6d">Menu, paiement mobile, commande à table.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r7n">Jeux concours / Tirages au sort</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r7d">Booster les avis 5 étoiles.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r8n">Chatbot IA</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r8d">Assistant 24/7 · aide sur le menu.</div>
-          <div class="text-xs text-muted mt-1" data-i18n="rev.tbl.r8note">+ frais de mise en place sur devis</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg">✓</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r9n">Logiciel de caisse certifié NF525</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r9d">POS certifié conforme.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">39,90 €/mois</div>
-        <div class="cell-center" data-label="Premium">20 €/mois</div>
-      </div>
-
-      <div class="price-section-title" data-i18n="rev.tbl.tpe_section">Terminal de paiement (TPE) — HT</div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r10n">Terminal de paiement (TPE)</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r10d">Location du terminal.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">33 € HT/mois</div>
-        <div class="cell-center" data-label="Premium">33 € HT/mois</div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r11n">Frais de transaction par carte</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r11d">Commission ODY standard / Premium.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">0,29 %<span style="color:var(--orange-1);">*</span></div>
-        <div class="cell-center" data-label="Premium">0,09 %<span style="color:var(--orange-1);">*</span></div>
-      </div>
-
-      <div style="padding:12px 24px;border-bottom:1px solid var(--line);">
-        <p class="text-xs text-muted leading-relaxed" data-i18n-html="rev.tbl.footnote"><span style="color:var(--orange-1);">*</span> Tarification basée sur l'interchange · 0,09 % de commission ODY. Pour une carte de débit CB française, l'interchange est de 0,20 %, soit un taux total de 0,29 %.</p>
-      </div>
-
-      <div class="price-section-title" data-i18n="rev.tbl.sites_section">Sites internet — HT</div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r12n">Site internet Basique</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r12d">Site one-page — menu, contact, SEO local.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">380 €</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg" data-i18n="rev.tbl.included">✓ Inclus</span></div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r13n">Site internet Premium</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r13d">Site sur mesure — plusieurs pages, animations.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">980 €</div>
-        <div class="cell-center" data-label="Premium">500 €</div>
-      </div>
-
-      <div class="price-row">
-        <div>
-          <div class="font-semibold" data-i18n="rev.tbl.r14n">Entretien & maintenance du site</div>
-          <div class="text-sm text-muted mt-0.5" data-i18n="rev.tbl.r14d">Mises à jour, sécurité, sauvegardes.</div>
-        </div>
-        <div class="cell-center" data-label="À la carte">25 €/mois</div>
-        <div class="cell-center" data-label="Premium"><span class="check-orange text-lg" data-i18n="rev.tbl.included">✓ Inclus</span></div>
-      </div>
-    </div>
-
-    <div class="mt-10 text-center max-w-2xl mx-auto" data-reveal>
-      <div class="h-display text-2xl md:text-3xl" data-i18n-html="rev.conclusion.title">Un seul abonnement.<br/><span style="color:var(--orange-1);">Des clients en plus</span> dès le 1er mois.</div>
-      <div class="text-muted mt-3 text-sm" data-i18n="rev.conclusion.sub">Jusqu'à 50 % de temps économisé en automatisant grâce à ODY.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────── SITES INTERNET ─────────── -->
-<section id="sites" class="relative py-12 md:py-16">
-  <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-8" data-reveal>
-      <div class="label-eyebrow" data-i18n="sites.label">Sites internet</div>
-      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="sites.title">Un site fait <span style="color:var(--orange-1);">pour vendre.</span></h2>
-      <p class="text-muted mt-4 leading-relaxed" data-i18n="sites.sub">
-        Site internet, réservations, Click & Collect, menu digital et SEO local : les sites ODY transforment vos visiteurs en clients fidèles.
+    <div class="max-w-3xl mb-10" data-reveal>
+      <div class="label-eyebrow" data-i18n="part.label">Le partenariat</div>
+      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="part.title">Construisons ensemble un <span style="color:var(--orange-1);">partenariat durable</span>.</h2>
+      <p class="mt-6 text-muted leading-relaxed" data-i18n="part.sub">
+        Nous vous proposons une démarche progressive, adaptée à vos attentes et aux réalités du terrain.
       </p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-5" data-reveal>
-
-      <div class="card-light p-7 flex flex-col">
-        <div class="label-eyebrow" data-i18n="sites.p1.eyebrow">Site Web Basique</div>
-        <div class="h-display text-3xl mt-3">380 € <span class="text-sm text-muted font-medium" data-i18n="sites.p1.unit">paiement unique</span></div>
-        <a href="#ending" class="btn btn-orange mt-5 justify-center" data-i18n="sites.cta">Nous contacter</a>
-        <ul class="mt-6 space-y-2.5 text-sm text-coal">
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p1.li1">Site one-page responsive</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p1.li2">Barre de navigation avec sections</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p1.li3">Optimisation mobile</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p1.li4">Configuration SEO de base</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p1.li5">Images pro et galerie</span></li>
-        </ul>
+      <div class="card-light p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rm-dot"></span>
+          <span class="label-eyebrow" data-i18n="part.s1.step">Étape 1</span>
+        </div>
+        <div class="h-display text-base md:text-lg" data-i18n="part.s1.title">Identification des besoins</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="part.s1.desc">Échanger ensemble sur les enjeux numériques de vos adhérents.</p>
       </div>
 
-      <div class="card-dark p-7 pt-16 flex flex-col relative">
-        <div class="absolute top-5 left-1/2 -translate-x-1/2 pill pill-orange" style="padding:.5rem 1.1rem;font-size:11px;letter-spacing:.08em;" data-i18n="sites.p2.badge">Recommandé</div>
-        <div class="label-eyebrow mt-6" style="color:rgba(255,255,255,.65);" data-i18n="sites.p2.eyebrow">Multi-pages personnalisé</div>
-        <div class="h-display text-3xl mt-3" style="color:#fff;">980 € <span class="text-sm font-medium" style="color:rgba(255,255,255,.65);" data-i18n="sites.p2.unit">paiement unique</span></div>
-        <a href="#ending" class="btn btn-orange mt-5 justify-center" data-i18n="sites.cta">Nous contacter</a>
-        <ul class="mt-6 space-y-2.5 text-sm" style="color:rgba(255,255,255,.9);">
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li1">Design et identité visuelle sur mesure</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li2">Plusieurs pages (Accueil, À propos, Menu, Contact...)</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li3">Système de navigation avancé</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li4">Pages de réservation et Click & Collect</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li5">Optimisation SEO avancée</span></li>
-          <li class="flex gap-2"><span style="color:var(--orange-3);font-weight:800;">✓</span><span data-i18n="sites.p2.li6">Intégration de marque professionnelle</span></li>
-        </ul>
+      <div class="card-light p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rm-dot"></span>
+          <span class="label-eyebrow" data-i18n="part.s2.step">Étape 2</span>
+        </div>
+        <div class="h-display text-base md:text-lg" data-i18n="part.s2.title">Accompagnement</div>
+        <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n="part.s2.desc">Mise en place, configuration, formation et suivi de vos adhérents par notre équipe.</p>
       </div>
 
-      <div class="card-light p-7 flex flex-col">
-        <div class="label-eyebrow" data-i18n="sites.p3.eyebrow">Entreprise</div>
-        <div class="h-display text-3xl mt-3" data-i18n="sites.p3.title">Devis Personnalisé</div>
-        <a href="#ending" class="btn btn-dark mt-5 justify-center" data-i18n="sites.cta">Nous contacter</a>
-        <ul class="mt-6 space-y-2.5 text-sm text-coal">
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li1">Personnalisation illimitée</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li2">Fonctionnalités et caractéristiques avancées</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li3">Intégration e-commerce</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li4">Intégrations API personnalisées</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li5">Analyses et suivi avancés</span></li>
-          <li class="flex gap-2"><span class="check-orange">✓</span><span data-i18n="sites.p3.li6">Gestion de projet dédiée</span></li>
-        </ul>
+      <div class="card-dark p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rm-dot"></span>
+          <span class="label-eyebrow" style="color:rgba(255,255,255,.65);" data-i18n="part.s3.step">Étape 3</span>
+        </div>
+        <div class="h-display text-base md:text-lg" style="color:#fff;" data-i18n="part.s3.title">Déploiement auprès des adhérents</div>
+        <p class="mt-3 text-sm leading-relaxed" style="color:rgba(255,255,255,.8);" data-i18n="part.s3.desc">Définir ensemble une offre pérenne et des modalités de communication adaptées à vos adhérents.</p>
       </div>
+    </div>
+
+    <div class="mt-12 md:mt-16" data-reveal>
+      <img src="images/materiel.png"
+           alt="Matériel ODY — caisse iPad, SUNMI et terminal de paiement"
+           class="block w-full h-auto max-w-4xl mx-auto"
+           loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
 
-<!-- ─────────── ROADMAP ─────────── -->
-<section id="roadmap" class="relative py-12 md:py-16 bg-sand">
-  <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="max-w-2xl mb-8" data-reveal>
-      <div class="label-eyebrow" data-i18n="rm.label">Le parcours</div>
-      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="rm.title">Trois étapes.<br/>Un lancement fluide.</h2>
-    </div>
-
-    <div class="relative" data-reveal>
-      <!-- Trait horizontal + flèche connectant les 3 étapes (desktop seulement) -->
-      <svg class="hidden md:block absolute pointer-events-none" style="top: 46px; left: 8%; right: 4%; width: 88%; height: 24px; z-index: 0;" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="12" x2="960" y2="12" stroke="var(--orange-1)" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
-        <polygon points="960,4 985,12 960,20" fill="var(--orange-1)"/>
-      </svg>
-
-      <div class="relative grid md:grid-cols-3 gap-5">
-        <div class="card-light p-7 relative z-10" style="background:#fff;">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="rm-dot"></span>
-            <span class="label-eyebrow" data-i18n="rm.s1.step">Étape 1</span>
-          </div>
-          <div class="h-display text-2xl" data-i18n="rm.s1.title">Vous choisissez</div>
-          <ul class="mt-4 space-y-2 text-sm text-muted">
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s1.li1">Choix du pack (Modulaire ou Premium)</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s1.li2">Zéro engagement, zéro frais surprise</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s1.li3">Un chargé d'onboarding dédié</span></li>
-          </ul>
-        </div>
-
-        <div class="card-light p-7 relative z-10" style="background:#fff;">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="rm-dot"></span>
-            <span class="label-eyebrow" data-i18n="rm.s2.step">Étape 2</span>
-          </div>
-          <div class="h-display text-2xl" data-i18n="rm.s2.title">On vous installe</div>
-          <ul class="mt-4 space-y-2 text-sm text-muted">
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s2.li1">Paramétrage de votre compte</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s2.li2">Site, réservations, menu en ligne</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s2.li3">Formation simple et rapide</span></li>
-          </ul>
-        </div>
-
-        <div class="card-light p-7 relative z-10" style="background:#fff;">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="rm-dot"></span>
-            <span class="label-eyebrow" data-i18n="rm.s3.step">Étape 3</span>
-          </div>
-          <div class="h-display text-2xl" data-i18n="rm.s3.title">Vos 1ers clients</div>
-          <ul class="mt-4 space-y-2 text-sm text-muted">
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s3.li1">Vous êtes visible dans l'app ODY</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s3.li2">Premières réservations et commandes</span></li>
-            <li class="flex gap-2"><span style="color:var(--orange-1);">•</span><span data-i18n="rm.s3.li3">Vos fonctionnalités activées</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────── SECTION B2B — Vos outils. Vos règles. ─────────── -->
-<section id="b2b" class="relative py-12 md:py-16 bg-sand">
-  <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-14" data-reveal>
-      <div class="label-eyebrow" data-i18n="b2b.label">Votre business, à vos conditions</div>
-      <h2 class="h-display text-3xl md:text-5xl mt-3" data-i18n-html="b2b.title">Vos outils. <span style="color:var(--orange-1);">Vos règles.</span></h2>
-      <p class="mt-6 text-muted leading-relaxed max-w-xl mx-auto" data-i18n="b2b.sub">
-        Simple, efficace, pensé pour la rentabilité de votre établissement. ODY réunit tout ce dont vous avez besoin — sans commission cachée.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-5 gap-5" data-reveal>
-      <!-- Featured card · 0 % -->
-      <div class="md:col-span-3 p-10 md:p-14 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-[380px]"
-           style="background: linear-gradient(135deg, #1F1611 0%, #3A2A20 100%); color:#fff;">
-        <div class="pointer-events-none absolute -top-24 -right-16 w-[400px] h-[400px] rounded-full"
-             style="background: radial-gradient(circle at center, rgba(255,122,61,0.35) 0%, rgba(255,122,61,0) 65%);"></div>
-        <div class="relative">
-          <div class="label-eyebrow" style="color:rgba(255,255,255,.6);" data-i18n="b2b.c1.eyebrow">Zéro commission</div>
-          <div class="h-display text-[6rem] md:text-[9rem] leading-none mt-4" style="color:#fff;">0 <span style="color:var(--orange-1);">%</span></div>
-        </div>
-        <div class="relative max-w-md">
-          <div class="h-display text-xl md:text-2xl mb-2" style="color:#fff;" data-i18n="b2b.c1.title">Vous gardez 100 % de votre CA.</div>
-          <div class="text-sm md:text-base" style="color:rgba(255,255,255,.75);" data-i18n="b2b.c1.desc">Aucune commission ODY sur vos ventes. Frais de traitement paiement applicables uniquement.</div>
-        </div>
-      </div>
-
-      <!-- Right column · 2 stacked cards -->
-      <div class="md:col-span-2 flex flex-col gap-5">
-        <div class="p-7 rounded-3xl flex-1 flex flex-col justify-between" style="background:#fff;">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="h-9 w-9 rounded-xl grid place-items-center" style="background:rgba(255,90,31,.1); color:var(--orange-1);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <div class="label-eyebrow" data-i18n="b2b.c2.eyebrow">Vos données</div>
-            </div>
-            <div class="h-display text-2xl md:text-3xl" data-i18n="b2b.c2.title">Vos clients vous appartiennent.</div>
-          </div>
-          <div class="mt-4 text-sm text-muted leading-relaxed" data-i18n="b2b.c2.desc">
-            Fichier client, historique, préférences, coordonnées — 100 % accessibles et exportables.
-          </div>
-        </div>
-
-        <div class="p-7 rounded-3xl flex-1 flex flex-col justify-between" style="background:#fff;">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="h-9 w-9 rounded-xl grid place-items-center" style="background:rgba(255,90,31,.1); color:var(--orange-1);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <div class="label-eyebrow" data-i18n="b2b.c3.eyebrow">Vos prix</div>
-            </div>
-            <div class="h-display text-2xl md:text-3xl" data-i18n="b2b.c3.title">Vos tarifs. Vos décisions.</div>
-          </div>
-          <div class="mt-4 text-sm text-muted leading-relaxed" data-i18n="b2b.c3.desc">
-            Vous fixez les prix qui marchent pour vous. Aucune règle imposée sur carte, promos ou menus.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─────────── ENDING · Prêt à démarrer (fin de page) ─────────── -->
-<section id="ending" class="relative py-12 md:py-16">
+<!-- ─────────── ENDING · Proposition de lancement d'un programme pilote ─────────── -->
+<section id="ending" class="relative py-12 md:py-16 bg-sand">
   <div class="mx-auto max-w-6xl px-5 md:px-8 text-center" data-reveal>
-    <div class="label-eyebrow" style="color:var(--orange-1);" data-i18n="end.label">Prêt à commencer ?</div>
+    <div class="label-eyebrow" style="color:var(--orange-1);" data-i18n="end.label">Programme pilote</div>
     <h2 class="h-display text-3xl md:text-5xl mt-4" data-i18n-html="end.title">
-      Rejoignez ODY.<br/>
-      Boostez votre <span style="color:var(--orange-1);">commerce.</span>
+      Ensemble, soutenons les<br/>
+      professionnels <span style="color:var(--orange-1);">du CHR.</span>
     </h2>
-    <p class="mt-6 max-w-xl mx-auto text-muted leading-relaxed" data-i18n="end.sub">
-      On vous montre concrètement comment nos outils s'intègrent à votre service — 20 min pour comprendre, sans engagement.
+    <p class="mt-6 max-w-2xl mx-auto text-muted leading-relaxed" data-i18n="end.sub">
+      Pour une digitalisation plus simple, plus accessible et au service de l'indépendance des établissements.
     </p>
 
-    <div class="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm text-muted">
-      <span class="inline-flex items-center gap-2"><span class="rm-dot" style="width:8px;height:8px;box-shadow:0 0 0 4px rgba(255,90,31,.15);"></span><span data-i18n="end.trust1">Sans engagement</span></span>
-      <span class="inline-flex items-center gap-2"><span class="rm-dot" style="width:8px;height:8px;box-shadow:0 0 0 4px rgba(255,90,31,.15);"></span><span data-i18n="end.trust2">Onboarding dédié</span></span>
-      <span class="inline-flex items-center gap-2"><span class="rm-dot" style="width:8px;height:8px;box-shadow:0 0 0 4px rgba(255,90,31,.15);"></span><span data-i18n="end.trust3">0 % de commission</span></span>
+    <div class="mt-10 max-w-md mx-auto p-6 rounded-3xl" style="background:#fff;border:1px solid var(--line);">
+      <div class="h-display text-xl" data-i18n="end.signature">Christine</div>
+      <div class="text-sm text-muted mt-1" data-i18n="end.role">Cofondatrice d'ODY</div>
+      <div class="mt-4 flex flex-col items-center gap-1 text-sm">
+        <a href="mailto:christine@ody.app" class="text-coal font-semibold hover:opacity-70 transition">christine@ody.app</a>
+      </div>
     </div>
 
-    <div class="mt-10 flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-sm">
+    <div class="mt-8 flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-sm">
       <a href="https://pro.ody.app" target="_blank" rel="noopener" class="text-coal font-semibold hover:opacity-70 transition">pro.ody.app <span aria-hidden="true">↗</span></a>
       <span class="text-coal/30">·</span>
       <a href="https://ody.app" target="_blank" rel="noopener" class="text-coal font-semibold hover:opacity-70 transition">ody.app <span aria-hidden="true">↗</span></a>
@@ -1160,11 +888,11 @@
       <div>
         <img src="images/Property 1=light.png" alt="ODY" class="h-8 md:h-10 w-auto" style="filter: brightness(0);" />
         <h3 class="h-display text-3xl md:text-5xl mt-6 leading-[1.05]" data-i18n-html="footer.brand.title">
-          La plateforme<br/>
-          qui <span style="color:var(--orange-1);">connecte</span> tout.
+          Accompagner la transition<br/>
+          numérique du <span style="color:var(--orange-1);">CHR</span>.
         </h3>
         <p class="mt-4 text-muted max-w-md leading-relaxed" data-i18n="footer.brand.desc">
-          Votre commerce, vos clients, vos ventes — dans un seul endroit, sans commission.
+          Une solution conçue par des commerçants pour des commerçants. Startup française basée à Station F.
         </p>
       </div>
 
@@ -1192,26 +920,26 @@
     <!-- Nav links + info -->
     <div class="grid md:grid-cols-4 gap-8">
       <div>
-        <div class="label-eyebrow" data-i18n="footer.col1.title">Plateforme</div>
+        <div class="label-eyebrow" data-i18n="footer.col1.title">Proposition</div>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="#b2c" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l1">L'app B2C</a></li>
-          <li><a href="#sites" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l2">Sites internet</a></li>
-          <li><a href="#revenue" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l3">Fonctionnalités</a></li>
+          <li><a href="#about" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l1">ODY</a></li>
+          <li><a href="#platform" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l2">La plateforme</a></li>
+          <li><a href="#advantages" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col1.l3">Avantages adhérents</a></li>
         </ul>
       </div>
       <div>
-        <div class="label-eyebrow" data-i18n="footer.col2.title">Business</div>
+        <div class="label-eyebrow" data-i18n="footer.col2.title">Partenariat</div>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="#revenue" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col2.l1">Tarifs</a></li>
-          <li><a href="#roadmap" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col2.l2">Le parcours</a></li>
-          <li><a href="#b2b" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col2.l3">Vos règles</a></li>
+          <li><a href="#partnership" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col2.l1">Fonctionnement</a></li>
+          <li><a href="#ending" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col2.l2">Programme pilote</a></li>
         </ul>
       </div>
       <div>
         <div class="label-eyebrow" data-i18n="footer.col3.title">Contact</div>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="mailto:hello@ody.app" class="text-coal/75 hover:text-coal transition">hello@ody.app</a></li>
-          <li><a href="#ending" class="text-coal/75 hover:text-coal transition" data-i18n="footer.col3.l2">Réserver une démo</a></li>
+          <li><a href="mailto:christine@ody.app" class="text-coal/75 hover:text-coal transition">christine@ody.app</a></li>
+          <li><a href="https://pro.ody.app" target="_blank" rel="noopener" class="text-coal/75 hover:text-coal transition">pro.ody.app</a></li>
+          <li><a href="https://ody.app" target="_blank" rel="noopener" class="text-coal/75 hover:text-coal transition">ody.app</a></li>
         </ul>
       </div>
       <div>
@@ -1226,7 +954,7 @@
 
     <div class="mt-14 pt-6 border-t flex flex-wrap items-center justify-between gap-3 text-xs text-muted" style="border-color:var(--line);">
       <span data-i18n="footer.copyright">© 2026 ODY. Tous droits réservés.</span>
-      <span data-i18n="footer.tagline">Une plateforme pensée pour les restaurateurs.</span>
+      <span data-i18n="footer.tagline">Proposition de partenariat · Union CHR Paris Île-de-France.</span>
     </div>
   </div>
 </footer>
@@ -1247,64 +975,94 @@
   // ─────────── i18n ───────────
   const translations = {
     fr: {
+      "nav.about": "ODY",
       "nav.platform": "Plateforme",
-      "nav.solutions": "Solutions",
-      "nav.pricing": "Tarifs",
-      "nav.journey": "Parcours",
+      "nav.advantages": "Avantages",
+      "nav.partnership": "Partenariat",
 
-      "hero.badge": "Une solution conçue par des restaurateurs pour des restaurateurs",
-      "hero.title": 'Davantage de clients.<br/>Aucune commission,<br/><span style="color:var(--orange-1);">aucun frais caché.</span>',
-      "hero.sub": "Un seul outil pour votre commerce : site, réservations, click & collect, QR code et fidélité... Et une app grand public qui vous amène des clients. Sans commission, sans engagement.",
+      "hero.badge": "ODY · Proposition de partenariat",
+      "hero.title": 'Accompagner la transition<br/>numérique des professionnels<br/><span style="color:var(--orange-1);">du CHR.</span>',
+      "hero.sub": "Une solution conçue par des commerçants pour des commerçants.",
+      "hero.to": "À l'attention de l'Union CHR Paris Île-de-France",
 
-      "b2c.label": "Et encore plus",
-      "b2c.title": 'L\'app qui vous <span style="color:var(--orange-1);">amène des clients</span>.',
-      "b2c.p1": "ODY, c'est aussi une app grand public où les consommateurs trouvent les meilleurs commerces autour d'eux. Vous êtes sur ODY = vous êtes visible.",
-      "b2c.p2": "Ils vous découvrent via des vidéos, les recommandations d'influenceurs locaux et des coupons géolocalisés — puis réservent ou commandent chez vous en deux clics.",
-      "b2c.c1t": "Visibilité vidéo",
-      "b2c.c1d": "Vos plats, vos produits, en vidéos qui donnent envie.",
-      "b2c.c2t": "Réservations & commandes",
-      "b2c.c2d": "Des tables qui se remplissent toutes seules.",
-      "b2c.c3t": "Coupons ciblés",
-      "b2c.c3d": "Du trafic en boutique, quand vous en avez besoin.",
-      "b2c.c4t": "Fidélité intégrée",
-      "b2c.c4d": "Vos clients reviennent, sans effort de votre part.",
-      "b2c.cta": "Chaque jour, des clients en plus.",
+      "b2c.label": "Notre démarche",
+      "b2c.title": 'Une startup française au service des <span style="color:var(--orange-1);">professionnels du CHR</span>.',
+      "b2c.p1": "ODY est née d'une volonté de rendre les outils numériques plus accessibles aux restaurateurs, cafés, bars et commerçants indépendants.",
+      "b2c.p2": "Notre mission est de leur permettre de gagner du temps, de réduire leurs coûts, de développer leur clientèle et de conserver leur indépendance numérique.",
+      "b2c.c1t": "Proximité avec les commerçants",
+      "b2c.c1d": "Une équipe à l'écoute du terrain et des réalités de la profession.",
+      "b2c.c2t": "Centralisation des outils",
+      "b2c.c2d": "Une seule plateforme pour les besoins numériques du quotidien.",
+      "b2c.c3t": "Maîtrise des coûts",
+      "b2c.c3d": "Des solutions pensées pour alléger les charges des établissements.",
+      "b2c.c4t": "Accompagnement humain",
+      "b2c.c4d": "Une prise en main guidée, de l'installation au suivi.",
+      "b2c.cta": "Startup française · Station F",
 
-      "feat.label": "Vos outils",
-      "feat.title": 'Tous vos outils,<br/>une seule <span style="color:var(--orange-1);">plateforme</span>.',
-      "feat.lead": "Simple et efficace, ODY est avant tout un outil au service de la rentabilité de votre établissement !",
-      "feat.sub": "Fini de jongler entre 5 logiciels et payer 5 abonnements. ODY Pro réunit site internet, réservations, click & collect, QR code, fidélité, CRM, caisse enregistreuse et bien plus encore — dans une seule interface simple à prendre en main.",
+      "feat.label": "La plateforme",
+      "feat.title": 'Une plateforme complète pour simplifier le quotidien des <span style="color:var(--orange-1);">établissements</span>.',
+      "feat.lead": "ODY regroupe en un seul outil les fonctionnalités essentielles.",
+      "feat.sub": "Site internet, réservations, click & collect, commande par QR code, fidélité, CRM et bien d'autres modules sont réunis au sein d'une interface unique, pensée pour être simple à prendre en main et compatible avec les usages de la profession.",
       "feat.c1t": "Réservation en ligne.",
-      "feat.c1d": "Gestion des réservations en temps réel, zéro no-show. Vous remplissez votre salle sans effort.",
+      "feat.c1d": "Gestion des réservations en temps réel et réduction des absences grâce aux rappels et à l'empreinte bancaire.",
       "feat.c2t": "Click & Collect.",
-      "feat.c2d": "Commandes à emporter, gestion des créneaux. Encaissez en ligne, zéro commission.",
+      "feat.c2d": "Commandes à emporter et gestion des créneaux, sans commission ODY sur les commandes directes.",
       "feat.c3t": "Commande par QR code à table.",
-      "feat.c3d": "Menu digital, paiement mobile et commande à table. Le client commande seul, vous gagnez du temps.",
-      "feat.c4t": "Commande sur place.",
-      "feat.c4d": "Prise de commande en salle depuis tablette ou smartphone. Le service à table, simplifié.",
-      "feat.c5t": "Logiciel de caisse NF525.",
-      "feat.c5d": "Caisse certifiée NF525. Encaissez sereinement, conformité garantie. 39,90 €/mois à la carte · 20 €/mois en Premium.",
-      "feat.c6t": "Terminal de paiement (TPE).",
-      "feat.c6d": "Location du terminal de paiement à 33 € HT/mois, encaissez en salle et au comptoir avec vos clients.",
+      "feat.c3d": "Menu digital, paiement mobile et commande à table pour fluidifier le service.",
+      "feat.c4t": "Terminal de paiement (TPE).",
+      "feat.c4d": "Solution de paiement adaptée aux encaissements en salle, au comptoir, en ligne et à table.",
+      "feat.c5t": "Logiciel de caisse.",
+      "feat.c5d": "Solution d'encaissement conçue pour répondre aux obligations de conformité des établissements du CHR.",
+      "feat.c6t": "Commande sur place.",
+      "feat.c6d": "Prise de commande en salle depuis tablette ou smartphone, pour un service plus fluide.",
       "feat.c7t": "Carte de fidélité digitale.",
-      "feat.c7d": "Programme de fidélité digital, simple et mesurable. Vos clients reviennent 3× plus souvent.",
+      "feat.c7d": "Programme de fidélité simple à mettre en place, pour favoriser la fidélisation des clients.",
       "feat.c8t": "Menu digital.",
       "feat.c8d": "Carte digitale accessible via QR code, toujours à jour. Photos, allergènes et suggestions du jour en un scan.",
-      "feat.c9t": "Gestion des avis Google.",
-      "feat.c9d": "Collectez, suivez et répondez à vos avis Google depuis ODY. Plus d'étoiles, plus de visibilité locale.",
-      "feat.c10t": "Site internet Basique.",
-      "feat.c10d": "Site one-page — menu, contact, SEO local. Optimisation mobile et images pro incluses. Paiement unique.",
-      "feat.c11t": "Amélioration SEO & visibilité site.",
-      "feat.c11d": "Référencement local optimisé, mots-clés ciblés et fiche Google enrichie. Votre restaurant remonte dans les recherches.",
-      "feat.c12t": "Jeux concours / Tirages au sort.",
-      "feat.c12d": "Booster les avis 5 étoiles avec un jeu ludique. Animez votre communauté et attirez de nouveaux clients.",
-      "feat.c13t": "Statistiques & Analytics.",
-      "feat.c13d": "CA, commandes, panier moyen, heures de pointe, top plats. Décisions basées sur des données en temps réel.",
-      "feat.c14t": "Chatbot IA.",
-      "feat.c14d": "Assistant 24/7 — aide sur le menu, mise en place sur devis. Répond à vos clients même quand vous dormez.",
-      "feat.c15t": "Et bien plus à venir.",
-      "feat.c15d": "On développe en continu de nouvelles fonctionnalités avec vous. Anti-gaspi, coupons ciblés, marketing SMS, visibilité vidéo…",
-      "feat.cta": "Tout ça, dans une seule app.",
+      "feat.c9t": "Gestion des avis en ligne.",
+      "feat.c9d": "Encourager la collecte d'avis clients authentiques et centraliser les réponses depuis la plateforme.",
+      "feat.c10t": "Site internet.",
+      "feat.c10d": "Site vitrine optimisé pour le référencement local, pour renforcer la visibilité des établissements.",
+      "feat.c11t": "Référencement & visibilité.",
+      "feat.c11d": "Optimisation du référencement local et enrichissement des fiches en ligne pour mieux se faire trouver.",
+      "feat.c12t": "Offres & coupons.",
+      "feat.c12d": "Diffusion d'offres promotionnelles et de coupons ciblés pour animer la clientèle et attirer de nouveaux visiteurs.",
+      "feat.c13t": "Statistiques & analyses.",
+      "feat.c13d": "Tableaux de bord sur le chiffre d'affaires, les commandes et les heures de pointe, pour piloter l'activité.",
+      "feat.c14t": "Assistant téléphonique.",
+      "feat.c14d": "Un assistant disponible en continu pour répondre aux appels et renseigner les clients sur l'offre d'un établissement.",
+      "feat.c15t": "Et bien plus encore.",
+      "feat.c15d": "De nouvelles fonctionnalités sont développées en continu : anti-gaspillage, coupons ciblés, marketing SMS, visibilité vidéo…",
+      "feat.cta": "Des outils réunis sur une seule plateforme.",
+
+      "adv.label": "Pour les adhérents",
+      "adv.title": 'Des avantages dédiés aux <span style="color:var(--orange-1);">adhérents de l\'Union CHR</span>.',
+      "adv.sub": "Dans le cadre d'un partenariat, nous souhaitons construire avec vous une offre adaptée aux besoins de vos adhérents.",
+      "adv.c1t": "Accès gratuit à certaines fonctionnalités",
+      "adv.c1d": "Faciliter les premiers pas dans la digitalisation.",
+      "adv.c2t": "Conditions tarifaires préférentielles",
+      "adv.c2d": "Réduire le coût des équipements et des outils numériques.",
+      "adv.c3t": "Période d'essai accompagnée",
+      "adv.c3d": "Permettre aux établissements de découvrir ODY avant de s'engager.",
+      "adv.c4t": "Accompagnement personnalisé",
+      "adv.c4d": "Configuration, formation et assistance à la prise en main.",
+      "adv.c5t": "Valorisation des établissements",
+      "adv.c5d": "Visibilité auprès des consommateurs via l'application ODY.",
+      "adv.note.label": "Note",
+      "adv.note.text": "Avantages proposés dans le cadre d'un partenariat à définir conjointement avec vous.",
+
+      "part.label": "Le partenariat",
+      "part.title": 'Construisons ensemble un <span style="color:var(--orange-1);">partenariat durable</span>.',
+      "part.sub": "Nous vous proposons une démarche progressive, adaptée à vos attentes et aux réalités du terrain.",
+      "part.s1.step": "Étape 1",
+      "part.s1.title": "Identification des besoins",
+      "part.s1.desc": "Échanger ensemble sur les enjeux numériques de vos adhérents.",
+      "part.s2.step": "Étape 2",
+      "part.s2.title": "Accompagnement",
+      "part.s2.desc": "Mise en place, configuration, formation et suivi de vos adhérents par notre équipe.",
+      "part.s3.step": "Étape 3",
+      "part.s3.title": "Déploiement auprès des adhérents",
+      "part.s3.desc": "Définir ensemble une offre pérenne et des modalités de communication adaptées à vos adhérents.",
 
       "pos.label": "Caisse, paiements & impression",
       "pos.title": "Votre comptoir.<br/>Entièrement équipé.",
@@ -1454,31 +1212,29 @@
       "b2b.c3.title": "Vos tarifs. Vos décisions.",
       "b2b.c3.desc": "Vous fixez les prix qui marchent pour vous. Aucune règle imposée sur carte, promos ou menus.",
 
-      "end.label": "Prêt à commencer ?",
-      "end.title": 'Rejoignez ODY.<br/>Boostez votre <span style="color:var(--orange-1);">commerce.</span>',
-      "end.sub": "On vous montre concrètement comment nos outils s'intègrent à votre service — 20 min pour comprendre, sans engagement.",
-      "end.trust1": "Sans engagement",
-      "end.trust2": "Onboarding dédié",
-      "end.trust3": "0 % de commission",
+      "end.label": "Programme pilote",
+      "end.title": 'Ensemble, soutenons les<br/>professionnels <span style="color:var(--orange-1);">du CHR.</span>',
+      "end.sub": "Pour une digitalisation plus simple, plus accessible et au service de l'indépendance des établissements.",
+      "end.signature": "Christine",
+      "end.role": "Cofondatrice d'ODY",
+      "end.location": "Startup française · Station F",
 
-      "footer.brand.title": 'La plateforme<br/>qui <span style="color:var(--orange-1);">connecte</span> tout.',
-      "footer.brand.desc": "Votre commerce, vos clients, vos ventes — dans un seul endroit, sans commission.",
-      "footer.col1.title": "Plateforme",
-      "footer.col1.l1": "L'app B2C",
-      "footer.col1.l2": "Sites internet",
-      "footer.col1.l3": "Fonctionnalités",
-      "footer.col2.title": "Business",
-      "footer.col2.l1": "Tarifs",
-      "footer.col2.l2": "Le parcours",
-      "footer.col2.l3": "Vos règles",
+      "footer.brand.title": 'Accompagner la transition<br/>numérique du <span style="color:var(--orange-1);">CHR</span>.',
+      "footer.brand.desc": "Une solution conçue par des commerçants pour des commerçants. Startup française basée à Station F.",
+      "footer.col1.title": "Proposition",
+      "footer.col1.l1": "ODY",
+      "footer.col1.l2": "La plateforme",
+      "footer.col1.l3": "Avantages adhérents",
+      "footer.col2.title": "Partenariat",
+      "footer.col2.l1": "Fonctionnement",
+      "footer.col2.l2": "Programme pilote",
       "footer.col3.title": "Contact",
-      "footer.col3.l2": "Réserver une démo",
       "footer.col4.title": "Légal",
       "footer.col4.l1": "Mentions légales",
       "footer.col4.l2": "CGV / CGU",
       "footer.col4.l3": "Confidentialité",
       "footer.copyright": "© 2026 ODY. Tous droits réservés.",
-      "footer.tagline": "Une plateforme pensée pour les restaurateurs."
+      "footer.tagline": "Proposition de partenariat · Union CHR Paris Île-de-France."
     },
     zh: {
       "nav.platform": "平台",
@@ -1758,14 +1514,8 @@
     });
   }
 
-  // Apply saved language on load
-  let savedLang = 'fr';
-  try { savedLang = localStorage.getItem('ody-lang') || 'fr'; } catch (e) {}
-  if (savedLang !== 'fr') applyLang(savedLang);
-  else {
-    const current = document.getElementById('lang-current');
-    if (current) current.textContent = 'FR';
-  }
+  // Brochure CHR : version française uniquement.
+  document.documentElement.lang = 'fr';
 </script>
 
 </body>
